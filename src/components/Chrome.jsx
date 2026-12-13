@@ -1,112 +1,112 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import ThemeToggle from './ThemeToggle';
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { contact } from '../data/story'
+import Sound from './Sound'
 
-/* An external link carries a small arrow as an icon. It is never appended to
-   the link text. */
-export function ExternalIcon() {
-  return (
-    <svg className="ext" viewBox="0 0 10 10" aria-hidden="true" focusable="false">
-      <path d="M3 1.5h5.5V7M8.5 1.5 1.5 8.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+const links = [['Work', '/#work'], ['Life', '/#life'], ['Résumé', '/resume'], ['Contact', '#contact']]
 
-export function External({ href, children, className = 'link' }) {
-  return (
-    <a href={href} className={className} target="_blank" rel="noopener noreferrer">
-      {children}
-      <ExternalIcon />
-      <span className="visually-hidden"> (opens in a new tab)</span>
-    </a>
-  );
-}
+export function Header() {
+  const { pathname, hash } = useLocation()
+  const home = pathname === '/'
+  const [section, setSection] = useState(pathname === '/resume' ? 'resume' : 'work')
+  const [compact, setCompact] = useState(false)
+  const menu = useRef()
+  const title = home ? <h1>Shivam Pandiya</h1> : 'Shivam Pandiya'
 
-function useScrolled() {
-  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-  return scrolled;
-}
+    const life = document.getElementById('life')
+    const footer = document.getElementById('contact')
+    const update = () => {
+      setCompact(window.scrollY > 32)
+      if (footer.getBoundingClientRect().bottom <= window.innerHeight + 2 && !(life && hash === '#life' && life.getBoundingClientRect().top > 60)) setSection('contact')
+      else if (life && life.getBoundingClientRect().top < window.innerHeight * 0.48) setSection('life')
+      else setSection(pathname === '/resume' ? 'resume' : 'work')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [pathname, hash])
 
-export function SiteHeader({ children }) {
-  const scrolled = useScrolled();
-  return (
-    <header className="site-header" data-scrolled={scrolled}>
-      <div className="wrap site-header__inner">
-        <Link to="/" className="site-header__name">
-          Shivam Pandiya
+  function closeMenu(event) {
+    if (event.target.closest('a')) menu.current.open = false
+  }
+  const nav = (
+    <nav aria-label="Main" onClick={closeMenu}>
+      {links.map(([label, to]) => (
+        <Link key={to} to={to} viewTransition={!to.startsWith('#') && to.split('#')[0] !== pathname}
+          state={{ sectionLink: to.startsWith('#') || (home && to.includes('#')) }}
+          aria-current={to.endsWith(section) ? 'location' : undefined}>
+          {label}
         </Link>
-        <nav className="site-header__nav" aria-label="Primary">
-          {children}
-          <ThemeToggle />
-        </nav>
+      ))}
+    </nav>
+  )
+
+  return (
+    <header className={compact ? 'compact' : ''}>
+      <div className="wrap bar">
+        <Link to="/" viewTransition className={'name' + (home || pathname === '/resume' ? ' large' : '')}>{title}</Link>
+        <div className="desktop">{nav}</div>
+        <Sound />
+        <details className="mobile-menu" ref={menu}
+          onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) menu.current.open = false }}
+          onKeyDown={event => {
+            if (event.key === 'Escape') {
+              menu.current.open = false
+              menu.current.querySelector('summary').focus()
+            }
+          }}>
+          <summary>Menu</summary>
+          {nav}
+        </details>
       </div>
     </header>
-  );
+  )
 }
 
-export function SiteFooter() {
-  const updated = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+function CopyEmail() {
+  const [feedback, setFeedback] = useState('')
+  const timer = useRef()
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(contact.email)
+      setFeedback('Copied')
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(document.getElementById('email'))
+      window.getSelection().removeAllRanges()
+      window.getSelection().addRange(range)
+      setFeedback('Email selected')
+    }
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setFeedback(''), 2000)
+  }
+  return <button type="button" className="text-link copy" onClick={copy} aria-live="polite">{feedback || 'Copy email'}</button>
+}
+
+export function Contact() {
   return (
-    <footer className="site-footer">
-      <div className="wrap site-footer__inner meta">
-        <span>© {new Date().getFullYear()} Shivam Pandiya</span>
-        <span>Last updated {updated}</span>
+    <footer id="contact" className="wrap" tabIndex={-1} aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>I’m open to Product Manager roles. I can start with 30 days’ notice.</p>
+      <div className="contact-row">
+        <div className="links">
+          <a href={'mailto:' + contact.email} id="email">{contact.email}</a>
+          <CopyEmail />
+        </div>
+        <div className="links social">
+          <a href={contact.linkedin}>LinkedIn</a>
+          <a href={contact.github}>GitHub</a>
+          <a href={contact.x} aria-label="X profile">X</a>
+          <Link to="#root" state={{ sectionLink: true }}>Back to top</Link>
+        </div>
       </div>
     </footer>
-  );
-}
-
-/* A claim, and the evidence that proves it. Hovering or focusing either end
-   lights the marked sentence and the figure beside it. */
-export function Claim({ parts, notes, children }) {
-  return (
-    <div className="claim">
-      <div className="claim__text">
-        {children ?? (
-          <p>
-            {parts.map((part, i) =>
-              typeof part === 'string' ? part : <mark key={i}>{part.mark}</mark>,
-            )}
-          </p>
-        )}
-      </div>
-      {notes && notes.length > 0 && (
-        <div className="claim__notes">
-          {notes.map((n) => (
-            <p className="note" key={n.figure || n.plain}>
-              <span className={n.plain ? 'note__figure note__figure--plain' : 'note__figure'}>
-                {n.figure || n.plain}
-              </span>
-              <span className="note__label meta">{n.label}</span>
-            </p>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-/* A decision record, with an optional retrospective behind a disclosure. */
-export function Call({ title, body, retro, level = 3 }) {
-  const Heading = `h${level}`;
-  return (
-    <div className="call">
-      <Heading className="h3">{title}</Heading>
-      {body.map((p) => (
-        <p key={p.slice(0, 24)}>{p}</p>
-      ))}
-      {retro && (
-        <details className="retro">
-          <summary>What I would do differently</summary>
-          <p>{retro}</p>
-        </details>
-      )}
-    </div>
-  );
+  )
 }

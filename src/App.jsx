@@ -1,39 +1,37 @@
-import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import HomePage from './pages/HomePage';
+import { useEffect, useRef } from 'react'
+import { Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router-dom'
+import { Header, Contact } from './components/Chrome'
+import { metadata, site } from './data/story'
 
-// The resume is a separate route and does not need to parse on first paint.
-const ResumePage = lazy(() => import('./pages/ResumePage'));
+export default function Layout() {
+  const { pathname, hash, state } = useLocation()
+  const navigation = useNavigationType()
+  const previous = useRef(pathname)
 
-/* A route change starts at the top, unless it names a section. */
-function ScrollManager() {
-  const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(hash.slice(1));
-      if (el) {
-        el.scrollIntoView();
-        return;
-      }
+    if (previous.current !== pathname) {
+      const { title, description } = metadata(pathname)
+      document.title = title
+      document.querySelector('[rel="canonical"]').href = site + pathname
+      document.querySelector('meta[property="og:url"]').content = site + pathname
+      for (const tag of document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')) tag.content = description
+      for (const tag of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) tag.content = title
+      previous.current = pathname
+      if (!hash && navigation !== 'POP') document.getElementById('main')?.focus({ preventScroll: true })
     }
-    window.scrollTo(0, 0);
-  }, [pathname, hash]);
-  return null;
-}
+    if (hash) document.getElementById(hash.slice(1))?.focus({ preventScroll: true })
+  }, [pathname, hash, navigation])
 
-export default function App() {
   return (
-    <BrowserRouter>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <ScrollManager />
-      <Suspense fallback={null}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/resume" element={<ResumePage />} />
-        </Routes>
-      </Suspense>
-    </BrowserRouter>
-  );
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <Header />
+      <main id="main" tabIndex={-1} className="wrap"
+        data-smooth={navigation !== 'POP' && state?.sectionLink || undefined}>
+        <Outlet />
+      </main>
+      <Contact />
+      <ScrollRestoration />
+    </>
+  )
 }
