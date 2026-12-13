@@ -1,108 +1,82 @@
-# Handoff: shivampandiya.com
+# Handoff for shivampandiya.com
 
-Read this before editing. Design rationale lives in `docs/REDESIGN.md`.
+Updated 14 December 2026. The approved design and reference study live in [the portfolio spec](docs/superpowers/specs/2026-12-14-product-portfolio.md). Read it after this file. [The 2026 audit](docs/REDESIGN.md) documents the previous branch.
 
 ## State
 
-- Branch `redesign/2026`, open as PR #7 against `main`. **Not merged.**
-- `main` and the live site (Vercel, builds from `main`) still run the
-  previous design. Merging PR #7 deploys the redesign.
-- Stack: Vite 6 + React 19 + react-router 7. Plain CSS, no Tailwind.
-  Runtime deps are only `react`, `react-dom`, `react-router-dom`.
-- Package manager: pnpm (`pnpm-lock.yaml`). `node_modules` and `dist` are
-  gitignored.
+- I built this on local branch `redesign/v3` from `redesign/2026` at `4144298f`. I left the remote, deployment, earlier PR and `main` alone.
+- Use Node 22.16 and pnpm 10.4.1. I removed a stale npm lockfile for a different dependency tree. The current lockfile is `pnpm-lock.yaml`.
+- Vite 6 builds six static pages using React 19 and React Router 7. JavaScript hydrates the HTML. Visitors can read the pages, follow links, use text disclosures and download the résumé before hydration.
+- I used the white theme throughout. The ink, secondary text and links have contrast ratios of 17.17 to 1, 7.71 to 1 and 8.73 to 1 on white. Fontsource supplies one locally bundled Instrument Sans variable font.
 
-## Run it
+## Local commands
 
-```bash
-cd /Users/user/SP-Website && pnpm install && npx vite --port 5173
+Run these from the repository root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm exec vite --host 127.0.0.1 --port 5173
 ```
 
-Then open http://localhost:5173. `npx eslint src/` and `npx vite build`
-must both pass before any commit.
+Run the following in another terminal before committing. Preview the production output on the loopback address.
 
-Note for Claude Code's preview tool: `preview_start` by name may launch a
-different project. Start vite from Bash and open the URL instead.
+```sh
+npx eslint src/
+pnpm lint
+npx vite build
+node scripts/check-pages.mjs
+pnpm preview --host 127.0.0.1 --port 4173 --strictPort
+```
 
-## Where things live
+Open [Home](http://127.0.0.1:4173/) and [Résumé](http://127.0.0.1:4173/resume). Vercel clean URLs serve the generated HTML. On other hosts map extensionless paths to their matching HTML files. The build creates the sitemap from the route list. It uses `https://shivampandiya.com` as the canonical origin. Only `dist` contains the public build. The renderer in `dist-ssr` runs at build time.
 
-| What | File |
+## File map
+
+| Subject | File |
 |---|---|
-| All homepage copy (chapters, figures, index table, contact) | `src/data/story.js` |
-| Resume content | `src/data/resumeData.js` |
-| Design tokens, both themes, every style | `src/styles.css` |
-| Hero | `src/components/home/Hero.jsx` |
-| The story chapters | `src/components/home/Story.jsx` |
-| How I build, index, Life, contact | `src/components/home/Sections.jsx` |
-| Header, footer, claim/evidence and decision blocks | `src/components/Chrome.jsx` |
-| Theme toggle (circular reveal) | `src/components/ThemeToggle.jsx` |
-| The water drop (WebGL2) | `src/components/Droplet.jsx` |
-| Resume page | `src/pages/ResumePage.jsx` |
-| Metadata, JSON-LD, no-flash theme script, fonts | `index.html` |
-| Resume PDF | `src/assets/Shivam_Pandiya_Resume.pdf` (replace in place, keep the name) |
+| Intro, contact, work cases, decisions, canonical and metadata | `src/data/story.js` |
+| Work history, résumé projects, education, skills and certifications | `src/data/resumeData.js` |
+| Activities, captions and original photo imports | `src/data/life.js` |
+| Home, project and résumé layouts | `src/pages` |
+| Navigation, contact and copy action | `src/components/Chrome.jsx` |
+| Opt-in sound and lazy synthesis | `src/components/Sound.jsx`, `src/components/tick.js` |
+| Product previews and gallery | `src/components/Preview.jsx`, `src/components/home/Life.jsx` |
+| Responsive layout, colour, view timelines and reduced motion | `src/styles.css` |
+| Routes, metadata and HTML generation | `src/routes.js`, `src/App.jsx`, `src/entry-server.jsx`, `vite.config.js` |
+| Product screenshots, photo thumbnails and social preview | `public/work-images`, `public/life`, `public/portfolio.png` |
+| Downloadable two-page PDF | `src/assets/Shivam_Pandiya_Resume.pdf` |
 
-Copy edits almost always mean editing `src/data/story.js` only.
+Replace the source PDF in place. The browser saves it as `Shivam_Pandiya_Product_Manager_Resume.pdf`. Check it against the web résumé after copy edits. The PDF includes the phone number from the previous PDF. The page lists email and profile links. The social share image is a 1200 by 630 capture of the opening section. Refresh it when the first screen changes.
 
-## Rules the owner set (keep them)
+## Interaction decisions
 
-Writing:
-- No em dashes. No semicolons in copy.
-- Active voice, short sentences, first person.
-- No "not just X, but Y" or "It's not X. It's Y." constructions.
-- Never compare the owner to other people.
-- Banned words: delve, embark, realm, game-changer, unlock, revolutionize,
-  disruptive, utilize, dive deep, tapestry, illuminate, unveil, pivotal,
-  intricate, harness, exciting, groundbreaking, cutting-edge, remarkable,
-  landscape, testament, moreover, furthermore, seamless, leverage (verb),
-  passionate about, journey (metaphor), robust, holistic.
-- Every claim carries its evidence within two sentences.
-- Never invent metrics, projects or dates. Every figure on the site comes
-  from approved copy.
+- React Router uses browser view transitions to carry a project thumbnail into its case and to move between Home and Résumé. Native CSS scroll timelines adjust the work previews and crop of each Life photo. Browsers without those features get static artwork and ordinary links.
+- Motion Mini handles the geometry change between selected photographs on wide screens. Phones get a native swipeable strip. Click the selected activity or use the album link to open all eleven originals. Arrow keys change photos and Escape returns focus.
+- Reduced motion turns off scroll effects, animated layout changes and route animations. Nothing intercepts wheel, touch or keyboard scrolling.
+- Sound starts off. The control saves the preference locally. After a gesture the browser can load a tiny Web Audio module that makes a 60ms link hover sound. No third-party audio or tracking request runs.
+- CSS and browser APIs cover scrolling and page animation. I left out GSAP, Three.js and Lottie. The approved layout has no 3D wheel, WebGL drop or animated illustration.
 
-Process:
-- Do not push to GitHub or open PRs unless the owner asks in that request.
-- Life section copy ("What keeps me moving.") is kept verbatim by the owner's
-  instruction.
+## Editorial record
 
-## Design system, in brief
+- Use Product Manager for the public title, metadata and structured data. Show Product Owner at Antier from June 2021 to 2024 and Senior Product Owner from 2024 onward. Instanodes begins in 2024. AgenticRPC is in development with no year.
+- Revenue exceeded $250K in one quarter across all Instanodes modules and tiers. Do not report it as recurring or assign it to two premium services.
+- Keep the 5ireChain launch activity qualifiers. Count research across 350+ deliverables. Use “worked alongside” for 12 product managers and owners and 80+ engineers. Keep the UAE Government entity anonymous.
+- Include the confirmed voice prototype, clinical fine-tuning, exchange and payment work, engineering, delivery and early career figures. Keep the MBA in progress. Keep the personal-life wording verbatim and retain all original images.
+- Leave out the unconfirmed analytics purchase and any explanation of why the Blockmaze engagement grew. The two-week consultation, $120K and $500K amounts stand on their own.
+- Only use approved facts. Ask about contradictions. Keep the availability line free of locations. Keep the opening readable without brand knowledge. Use short, first-person, active sentences. Give evidence within two sentences of each claim. Avoid em dashes, semicolons, artificial contrasts and comparisons to others.
+- Banned terms include delve, embark, realm, game-changer, unlock, revolutionize, disruptive, utilize, dive deep, tapestry, illuminate, unveil, pivotal, intricate, harness, exciting, groundbreaking, cutting-edge, remarkable, landscape, testament, moreover, furthermore, seamless, leverage as a verb, passionate about, journey as a metaphor, robust and holistic.
+- Keep the opening left aligned. Avoid badges, decorative graphics, recurring three-card layouts, all-caps section labels and blanket scroll reveals. Do not add unverified client logos, metrics or testimonials.
+- Keep commits local. Only push, open a PR or merge if the owner asks in that message.
 
-- Palette "river stone": light `#EDF0EB` paper / `#14201B` ink / `#0B6B66`
-  accent. Dark `#1B2422` / `#E4EBE7` / `#7CCFC4`. All text pairs pass WCAG AA
-  (light floor 5.52:1, dark 6.54:1). Re-check if you add a colour.
-- Type: Archivo only. Hierarchy comes from width (`font-stretch`): expanded
-  for headings, normal for reading, condensed (`.meta`) for metadata.
-- Avoided on purpose, do not reintroduce: italic accent on one word,
-  ALL-CAPS labels, monospace labels, `A · B · C` meta strings, `→` typed into
-  link text, numbered markers on non-sequences, scroll fade-ins on sections.
-- Claim/evidence layout: a block in `story.js` is
-  `{ parts: [string | { mark }], notes: [{ figure, label } | { plain, label }] }`.
-  The `mark` part is the sentence the margin note proves.
-  A decision story is `{ call: { title, body: [..], retro? }, notes? }`.
+## Verification on 14 December 2026
 
-## The drop (`Droplet.jsx`)
+I ran Lighthouse 12.8.2 against the local production preview in headless Chrome 158. I used the default mobile simulation and desktop preset with fresh browser profiles. These measurements apply to the local build.
 
-- Raw WebGL2, two shader programs, no library.
-- Starts on `requestIdleCallback`, always draws one frame on mount, runs full
-  rate while moving, 12 fps once settled, degrades on slow devices.
-- Lighting presets are in the `LIGHTS` object (one per theme). Feel tuning:
-  drag `Math.exp(-2.4 * dt)`, push strength `6.5`, spring `90` / damping `9`.
-- `?still` in the URL renders the reduced-motion single frame.
-- In dev, `window.__drop` exposes `tick(n)`, `split(x, y)`, `move(x, y)` for
-  testing in a tab that gets no animation frames. Stripped from production.
-- Do not gate the loop on `document.hidden`. The Claude browser pane reports
-  hidden while visible, and browsers already pause frames in background tabs.
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+|---|---:|---:|---:|---:|---:|---:|
+| Home, mobile | 97 | 100 | 100 | 100 | 2.5s | 0 |
+| Home, desktop | 100 | 100 | 100 | 100 | 0.5s | 0 |
+| Résumé, mobile | 98 | 100 | 100 | 100 | 2.1s | 0 |
+| Résumé, desktop | 100 | 100 | 100 | 100 | 0.4s | 0 |
 
-## Known open items (owner put these on hold)
-
-- No OG image, so `twitter:card` is `summary`.
-- "Updated" and "Last updated" dates come from `new Date()` and advance by
-  themselves.
-- Resume PDF contents not checked against the new positioning.
-- Remote branches `stage`, `backup-main-2026-06-02` and
-  `cascade/analyze-...` still exist. The cascade one has commits not on `main`.
-
-## Verified at handoff
-
-Lighthouse: home mobile 96/100/100/100, home desktop 100/100/100/100, resume
-mobile 92/100/100/100. No horizontal scroll at 320px. One `h1`, no skipped
-heading levels, focus ring on all interactive elements.
+Chrome passed all six routes at widths of 320, 375, 768, 1024, 1440 and 1920px. No page overflowed horizontally. I checked headings, alt text, keyboard focus, case links, anchor navigation, next and back, direct visits with JavaScript off, the PDF bytes and file name, all album images, sound opt-in and persistence, reduced motion and the copy action. Axe reported no violations at 320 and 1440 on all routes or in the open menu and album. The AI Slop Detector source scan returned zero candidates. Repeat these checks after changing content or layout.
