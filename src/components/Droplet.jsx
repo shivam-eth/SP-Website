@@ -573,7 +573,9 @@ function startDrop(canvas, stoneEl, setFallback) {
     const settled = () => state.time - state.lastActive > 3;
 
     const schedule = () => {
-      if (raf || timer || !visible || document.hidden || reduce) return;
+      // No document.hidden check: browsers already pause animation frames in a
+      // background tab, and some embedded views report hidden while visible.
+      if (raf || timer || !visible || reduce) return;
       if (!settled()) {
         raf = requestAnimationFrame(frame);
       } else if (stage < 2) {
