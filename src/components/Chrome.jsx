@@ -84,11 +84,13 @@ export function Header() {
             <button className="terminal-trigger" type="button" aria-label="Open terminal" aria-haspopup="dialog"
               aria-keyshortcuts={shortcutEnabled ? '/' : undefined} ref={trigger}
               title={shortcutEnabled ? 'Open terminal (/)' : 'Open terminal'} onClick={() => setTerminal(true)}>
-              <svg viewBox="0 0 28 24" width="28" height="24" aria-hidden="true">
-                <rect x="1" y="1" width="26" height="22" rx="5" fill="currentColor" />
-                <path d="m7 8 4 4-4 4" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M14 16h6" stroke="#ffe170" strokeWidth="2" strokeLinecap="round" />
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none"
+                stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="3.5" width="20" height="17" rx="3.5" />
+                <path d="m6.5 9 3 3-3 3" />
+                <path d="M13 15h4" />
               </svg>
+              <span>Terminal</span>
             </button>
           </div>
         </div>

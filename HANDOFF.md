@@ -56,11 +56,12 @@ Replace the source PDF in place. The browser saves it as `Shivam_Pandiya_Product
 ## Interaction decisions
 
 - The four coloured navigation labels have fixed hit areas. They stay visible on a second row on phones. The pixel cat sits on the edge of Selected work. It reacts to hover, focus, click or tap. Reduced motion switches to a still expression.
-- Choose the terminal icon at the far right or press / for local portfolio commands. Try help, projects vuelo, skills, ls, cat, resume or neofetch. Tab completes a unique prefix. Arrow keys recall commands and Escape closes the dialog. Visitors can turn off the slash shortcut in the terminal. The terminal never sends queries to a shell, an API or storage. Only the shortcut preference persists.
+- Both header icons use 24px frames and the same stroke. Choose the labelled Terminal control at the far right or press / for local portfolio commands. Try help, projects vuelo, skills, ls, cat, resume or neofetch. Tab completes a unique prefix. Arrow keys recall commands and Escape closes the dialog. Visitors can turn off the slash shortcut in the terminal. The terminal never sends queries to a shell, an API or storage. Only the shortcut preference persists.
 - The résumé pairs each role with its dates. Skills link to examples via project slugs. Five public previews use public/work-images. The seven illustrations use public/artwork. Each one has 480px and 880px versions and an alt description identifying it as an illustration.
 
-- React Router uses browser view transitions to carry a project thumbnail into its case and to move between Home and Résumé. Native CSS scroll timelines adjust the work previews and crop of each Life photo. Browsers without those features get static artwork and ordinary links.
-- Motion Mini handles the geometry change between selected photographs on wide screens. Phones get a native swipeable strip. Click the selected activity or use the album link to open all eleven originals. Arrow keys change photos and Escape returns focus.
+- React Router uses browser view transitions to carry a project thumbnail into its case and to move between Home and Résumé. Native CSS scroll timelines adjust the work previews and move the Life photos into position. Browsers without those features get static artwork and ordinary links.
+- All eleven photos surround a central heading on desktop. The layout switches to two shorter arcs when the section is narrower than 680px. Keep the order in `src/data/life.js` aligned with the positions and crops in `src/life.css`. The 192px previews in `public/life/small` serve phones up to 540px wide.
+- Click a photo to open its original. Motion Mini expands the selected photo from its thumbnail. The viewer keeps the five activity notes. Swipe or use arrow keys to move through the album. Escape restores focus. Without JavaScript each photo links directly to its original.
 - Reduced motion turns off scroll effects, animated layout changes and route animations. Nothing intercepts wheel, touch or keyboard scrolling.
 - Sound starts off. The speaker icon switches between a cross and sound waves. The control saves the preference locally. After a gesture the browser can load a tiny Web Audio module that makes a 60ms link hover sound. No third-party audio or tracking request runs.
 - CSS and browser APIs cover scrolling and page animation. I left out GSAP, Three.js and Lottie. The approved layout has no 3D wheel, WebGL drop or animated illustration.
@@ -79,13 +80,13 @@ Replace the source PDF in place. The browser saves it as `Shivam_Pandiya_Product
 
 ## Verification on 14 December 2026
 
-I ran Lighthouse 12.8.2 against the local production preview in headless Chrome 158. I used the default mobile simulation and desktop preset with fresh browser profiles. These measurements apply to the local build. The desktop résumé row uses the median of three runs. Performance scored 83, 100 and 100. The first run recorded 360ms of blocking time. I saved all three reports.
+I ran Lighthouse 12.8.2 against the local production preview in headless Chrome 158. I used the default mobile simulation and desktop preset with fresh browser profiles. These measurements apply to the local build. These scores cover the version with eleven photos on the home page. The mobile résumé row uses the median of three runs at 81, 97 and 96. The first run had 540ms of blocking time. I served the production build from local temporary storage on port 4174 for this run. The browser checks used the same build on 4173. macOS marked files in the Documents checkout as dataless during testing. The first desktop résumé scores varied between 79, 100 and 56. In that last run the HTML alone took 2.89 seconds to arrive. The earlier reports are in the previous-preview directory of the verification archive. If files are offloaded, keep the build on disk before running audits.
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
 |---|---:|---:|---:|---:|---:|---:|
-| Home, mobile | 96 | 100 | 100 | 100 | 2.7s | 0 |
-| Home, desktop | 100 | 100 | 100 | 100 | 0.5s | 0 |
+| Home, mobile | 98 | 100 | 100 | 100 | 2.2s | 0 |
+| Home, desktop | 100 | 100 | 100 | 100 | 0.6s | 0 |
 | Résumé, mobile | 96 | 100 | 100 | 100 | 2.7s | 0 |
-| Résumé, desktop | 100 | 100 | 100 | 100 | 0.5s | 0 |
+| Résumé, desktop | 100 | 100 | 100 | 100 | 0.4s | 0 |
 
-Chrome passed all six routes at widths of 320, 375, 768, 1024, 1440 and 1920px. No page overflowed horizontally. I checked headings, alt text, keyboard focus, case links, anchor navigation, next and back, direct visits with JavaScript off, the PDF bytes and file name, all album images, sound opt-in and persistence, reduced motion and the copy action. Axe reported no violations at 320 and 1440 on all routes or in the terminal and album. The AI Slop Detector source scan returned zero candidates. Repeat these checks after changing content or layout.
+Chrome passed all six routes at widths of 320, 375, 768, 1024, 1440 and 1920px. No page overflowed horizontally. I checked headings, alt text, keyboard focus, case links, anchor navigation, next and back, direct visits with JavaScript off, the PDF bytes and file name, each photo link, touch and keyboard navigation, sound opt-in and persistence, and reduced motion. Axe reported no violations at 320 and 1440 on all routes or in the terminal and album. The AI Slop Detector source scan returned zero candidates. Repeat these checks after changing content or layout.

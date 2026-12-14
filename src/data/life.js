@@ -20,10 +20,10 @@ export const pursuits = [
 
 export const photos = [
   ...pursuits,
-  { image: gallery1, alt: 'I’m on a bike at the skatepark at sunset.' },
-  { image: gallery2, alt: 'I’m sitting on a park bench.' },
-  { image: gallery3, alt: 'I’m standing under a race arch.' },
-  { image: gallery4, alt: 'My reflection in a gym mirror.' },
-  { image: gallery5, alt: 'Friends standing among pine trees.' },
-  { image: gallery6, alt: 'I’m holding two black puppies.' },
+  { image: gallery1, thumb: '/life/photo_2025-06-0718.12.06.webp', alt: 'I’m on a bike at the skatepark at sunset.' },
+  { image: gallery2, thumb: '/life/photo_2025-06-0718.12.03.webp', alt: 'I’m sitting on a park bench.' },
+  { image: gallery3, thumb: '/life/photo_2025-06-0718.11.58.webp', alt: 'I’m standing under a race arch.' },
+  { image: gallery4, thumb: '/life/photo_2025-06-0718.11.56.webp', alt: 'My reflection in a gym mirror.' },
+  { image: gallery5, thumb: '/life/photo_2025-06-0718.11.54.webp', alt: 'Friends standing among pine trees.' },
+  { image: gallery6, thumb: '/life/puppy-holding.webp', alt: 'I’m holding two black puppies.' },
 ]

@@ -8,11 +8,12 @@ header.compact { box-shadow: 0 1px var(--rule) }
 .compact .name.large { transform: scale(.62) }
 .utilities { display: flex; align-items: center; gap: 4px }
 .utilities button {
-  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px;
+  min-width: 46px; min-height: 46px; display: grid; place-items: center; align-content: center;
+  grid-template-rows: 24px 14px; border-radius: 8px; color: var(--ink);
   transition: color .2s, background-color .2s;
 }
 .utilities svg { transition: transform .2s var(--ease) }
-.utilities .sound { color: var(--secondary) }
+.terminal-trigger span { font-size: .7rem; line-height: 1; font-weight: 570; letter-spacing: -.01em }
 .utilities .sound[aria-pressed="true"],.utilities button:is(:hover,:focus-visible) { color: var(--blue); background-color: #edf6ff }
 .utilities button:active svg { transform: scale(.9) }
 .terminal-trigger:is(:hover,:focus-visible) path:last-child { animation: cursor-flash .8s steps(2) 2 }

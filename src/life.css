@@ -1,0 +1,116 @@
+/* Let the photo arc reach beyond the text column while retaining page gutters. */
+#life {
+  --half: min(46vw, 582px);
+  margin-inline: calc(50% - var(--half));
+  container-type: inline-size;
+}
+.life-stage {
+  position: relative; isolation: isolate; display: grid; place-items: center;
+  min-height: max(550px, 56cqw); padding-block: 5cqw 17cqw;
+  view-timeline-name: --album;
+}
+.prints { display: contents }
+.life-copy { position: relative; z-index: 4; width: 43%; text-align: center }
+.life-copy h2 { font-size: clamp(2.45rem, 5.1cqw, 3.65rem); line-height: .99; letter-spacing: -.059em; font-weight: 590 }
+.life-copy p { max-width: 425px; margin: 20px auto; font-size: clamp(.96rem, 1.52cqw, 1.08rem); text-wrap: pretty }
+.life-copy .album-link {
+  display: inline-flex; align-items: center; gap: 13px; min-height: 44px; padding: 0 19px;
+  background: var(--ink); color: white; border-radius: 30px; font-size: .92rem; font-weight: 550;
+  transition: background-color .22s;
+}
+.life-copy .album-link:is(:hover,:focus-visible) { background: var(--blue) }
+.prints .print {
+  position: absolute; display: block; z-index: var(--depth, 3);
+  width: var(--w); height: var(--h); left: var(--x); top: var(--y);
+  translate: -50% -50%; border-radius: clamp(16px, 3cqw, 38px);
+  cursor: zoom-in; scroll-margin-block: 32px;
+}
+.print picture { display: contents; border-radius: inherit }
+.print img {
+  width: 100%; height: 100%; object-fit: cover; object-position: var(--crop, center);
+  border-radius: inherit; opacity: var(--opacity, 1); filter: blur(var(--soft, 0px));
+  transition: transform .4s var(--ease), opacity .3s, filter .3s, box-shadow .4s;
+}
+/* Front row, sides and back row, in the same order as the album. */
+.print:nth-child(1) { --x: 50%; --y: 84%; --w: 22%; --h: 29%; --crop: 50% 68% }
+.print:nth-child(2) { --x: 13%; --y: 65%; --w: 17.5%; --h: 27%; --depth: 2 }
+.print:nth-child(3) { --x: 29%; --y: 78%; --w: 17.5%; --h: 40%; --crop: 50% 18% }
+.print:nth-child(4) { --x: 71%; --y: 78%; --w: 17.5%; --h: 35%; --crop: 50% 34% }
+.print:nth-child(5) { --x: 87%; --y: 64%; --w: 17.5%; --h: 28%; --crop: 50% 88%; --depth: 2 }
+.print:nth-child(6) { --x: 8.5%; --y: 38%; --w: 15%; --h: 36%; --crop: 50% 63% }
+.print:nth-child(7) { --x: 91.5%; --y: 37%; --w: 15%; --h: 35% }
+.print:nth-child(8) { --x: 76%; --y: 16%; --w: 15%; --h: 21%; --crop: 50% 60% }
+.print:nth-child(9) { --x: 58%; --y: 13%; --w: 12%; --h: 18% }
+.print:nth-child(10) { --x: 24%; --y: 17%; --w: 15%; --h: 21%; --crop: 50% 64% }
+.print:nth-child(11) { --x: 42%; --y: 13%; --w: 13%; --h: 23% }
+.print:nth-child(n+6) { --depth: 1; --opacity: .82 }
+.print:nth-child(n+8) { --depth: 0; --opacity: .52; --soft: 1px }
+.print:is(:nth-child(9),:nth-child(11)) { --opacity: .28; --soft: 1.3px }
+
+@media (hover:hover) {
+  .prints .print:hover { z-index: 5 }
+  .print:hover img { opacity: 1; filter: none; box-shadow: 0 12px 32px #10192124 }
+}
+.prints .print:focus-visible { z-index: 5 }
+.print:focus-visible img { opacity: 1; filter: none }
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover:hover) {
+    .print:hover img { transform: scale(1.1) translateY(-3%) }
+    .print:nth-child(n+8):hover img { transform: scale(1.25) }
+  }
+  @supports (animation-timeline: view()) {
+    .print {
+      animation: place-print linear both;
+      animation-timeline: --album;
+      animation-range: entry 0% entry 92%;
+    }
+  }
+}
+@keyframes place-print {
+  from { transform: translate(calc((50% - var(--x)) * .65), calc((50% - var(--y)) * .9)) scale(.9) }
+  to { transform: none }
+}
+
+@container (680px <= width < 890px) {
+  .life-stage { padding-bottom: 20cqw }
+  .life-copy { width: 47% }
+  .life-copy .album-link { padding-inline: 14px; gap: 8px; font-size: .85rem }
+  .print:nth-child(3) { --w: 16%; --h: 34%; --x: 28%; --y: 80% }
+  .print:nth-child(4) { --w: 16%; --h: 30%; --x: 72%; --y: 78% }
+}
+/* Two shorter arcs keep every picture reachable on phones. */
+@container (width < 680px) {
+  .life-stage { padding-block: 35cqw 63cqw; min-height: 0 }
+  .life-copy { width: 92%; max-width: 380px }
+  .life-copy h2 { font-size: clamp(2rem, 9.4cqw, 2.7rem) }
+  .life-copy p { margin: 14px auto 17px; font-size: .95rem; line-height: 1.4 }
+  .prints .print { border-radius: 4.8cqw; --soft: 0px; --opacity: 1 }
+  .print:nth-child(1) { --x: 35%; --y: calc(100% - 17cqw); --w: 28%; --h: 32cqw }
+  .print:nth-child(2) { --x: 13%; --y: calc(100% - 32cqw); --w: 24%; --h: 30cqw }
+  .print:nth-child(3) { --x: 65%; --y: calc(100% - 18cqw); --w: 28%; --h: 34cqw }
+  .print:nth-child(4) { --x: 87%; --y: calc(100% - 32cqw); --w: 24%; --h: 30cqw; --depth: 2 }
+  .print:nth-child(5) { --x: 50%; --y: 11cqw; --w: 20%; --h: 22cqw }
+  .print:nth-child(6) { --x: 9.5%; --y: 22cqw; --w: 18%; --h: 27cqw }
+  .print:nth-child(7) { --x: 90.5%; --y: 21cqw; --w: 18%; --h: 26cqw }
+  .print:nth-child(8) { --x: 71%; --y: 15cqw; --w: 20%; --h: 25cqw }
+  .prints .print:nth-child(9) { --x: 30%; --y: calc(100% - 46cqw); --w: 23%; --h: 23cqw; --opacity: .65 }
+  .print:nth-child(10) { --x: 29%; --y: 15cqw; --w: 20%; --h: 24cqw }
+  .prints .print:nth-child(11) { --x: 70%; --y: calc(100% - 46cqw); --w: 22%; --h: 22cqw; --opacity: .65 }
+}
+.album {
+  width: min(92vw,850px); height: min(94dvh, 1000px); max-height: 94dvh;
+  padding: 0; border: 0; color: white; background: #101820;
+}
+.album[open] { display: grid; grid-template-rows: minmax(100px, 1fr) auto auto; gap: 12px }
+.album::backdrop { background: #101820 }
+html:has(.album[open]) { overflow: hidden }
+.album-picture { touch-action: pan-y pinch-zoom; background: center / contain no-repeat }
+.album-picture img { width: 100%; height: 100%; object-fit: contain }
+.album-note { max-width: 540px; margin: auto; text-align: center; font-size: .96rem }
+.album-note strong,.album-note p { color: white }
+.album-note p { margin-block: 4px }
+.album-note small { color: #d2dce6 }
+.album-controls { display: flex; justify-content: center; align-items: center; gap: clamp(12px,5vw,42px); font-size: .935rem }
+.album-controls button { padding: 12px 0; text-decoration: underline; text-underline-offset: 4px }
+.album-controls button:focus-visible { outline-color: white }
+.album-controls span { font-variant-numeric: tabular-nums }

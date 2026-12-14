@@ -16,6 +16,7 @@ for (const [path, html] of pages) {
   assert.match(html, /<main[^>]*>.+<\/main>/s)
   assert.match(html, /<button[^>]+aria-label="Sound"[^>]+aria-pressed="false"/)
   assert.match(html, /<button[^>]+aria-label="Open terminal"[^>]+aria-haspopup="dialog"/)
+  assert.ok(html.includes('<span>Terminal</span>'), path)
   assert.ok(html.includes('href="' + contact.telegram + '"'), path)
   assert.ok(!html.includes('<!--app-->'), path)
   for (const [tag] of html.matchAll(/<img [^>]+>/g)) {
@@ -33,6 +34,12 @@ for (const item of work) {
   assert.ok(pages.get('/').includes(item.summary))
   assert.ok(pages.get('/work/' + item.slug).includes(item.heading))
 }
+const collage = pages.get('/').split('class="prints"')[1].split('</div>')[0]
+assert.equal(new Set([...collage.matchAll(/src="(\/life\/[^"]+)"/g)].map(match => match[1])).size, 11)
+assert.equal(collage.match(/class="print"/g).length, 11)
+const smallPhotos = [...collage.matchAll(/srcSet="(\/life\/small\/[^"]+)"/gi)]
+assert.equal(smallPhotos.length, 11)
+for (const [, file] of smallPhotos) assert.ok(existsSync('dist' + file), file)
 const resume = pages.get('/resume')
 assert.ok(resume.includes('Senior Product Owner') && resume.includes('2024 to present'))
 const [, pdf] = resume.match(/href="([^"]+\.pdf)" download="Shivam_Pandiya_Product_Manager_Resume.pdf"/)

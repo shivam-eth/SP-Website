@@ -1,4 +1,5 @@
 @import "./interactions.css";
+@import "./life.css";
 @font-face {
   font-family: "Instrument Sans";
   font-weight: 400 700;
@@ -88,30 +89,8 @@ a:hover,.text-link:hover,summary:hover { color: var(--ink); text-underline-offse
 }
 details:not([open]) summary::after { transform: rotate(90deg) }
 .decisions details p { padding: 0 44px 15px var(--label); color: var(--ink) }
-details[open] > :not(summary),.caption:not([hidden]),.album img { animation: clarify .26s var(--ease) }
+details[open] > :not(summary) { animation: clarify .26s var(--ease) }
 @keyframes clarify { from { opacity: .55 } }
-.life-intro { max-width: 610px; margin: 12px 0 46px }
-.pursuits { display: flex; gap: 10px; align-items: start; min-height: min(39vw, 375px) }
-.pursuits button { min-width: 0; flex: 1; text-align: left; color: var(--secondary); transform-origin: top left; font-size: 1rem }
-.pursuits button[aria-pressed="true"] { flex: 1.42; color: var(--blue); text-decoration: underline; text-underline-offset: .32em }
-.pursuits button span { display: block; padding: 9px 0 }
-.pursuits img { width: 100%; max-height: min(34vw, 334px); object-fit: contain; object-position: top left; transition: filter .3s }
-.pursuits button:hover img { filter: brightness(1.06) }
-.caption { margin: 10px 0 5px; display: grid; grid-template-columns: minmax(0,580px) auto; column-gap: 24px; justify-content: space-between; align-items: baseline }
-.caption[hidden] { display: none }
-.caption span,.caption small,figcaption { font-size: .93rem; color: var(--secondary) }
-.caption span { grid-area: 1/2; text-align: right }
-.caption small { grid-area: 2/2; text-align: right }
-.caption p { color: var(--ink); grid-row: 1/3 }
-.album-link { font-size: .97rem; margin-top: 8px }
-.album { width: min(90vw,850px); padding: 0; border: 0; color: var(--ink); background: transparent; overflow: visible }
-.album::backdrop { background: rgb(10 19 28 / 88%) }
-html:has(.album[open]) { overflow: hidden }
-.album img { width: 100%; height: 74vh; height: 74dvh; object-fit: contain }
-.album-controls { display: flex; justify-content: center; align-items: center; margin-top: 8px; font-size: .97rem; color: white; gap: clamp(12px,5vw,42px) }
-.album-controls button { padding: 12px 0; text-decoration: underline; text-underline-offset: 4px }
-.album-controls button:focus-visible { outline-color: white }
-.album-controls span { font-variant-numeric: tabular-nums }
 footer { margin-top: 88px; padding: 42px 0 62px; border-top: 1px solid var(--rule) }
 footer p { margin: 10px 0 20px }
 .contact-row,.case-end,.resume-intro,.pair { display: flex; justify-content: space-between; align-items: baseline; gap: 10px 22px; flex-wrap: wrap }
@@ -124,7 +103,7 @@ footer p { margin: 10px 0 20px }
 .case > p { margin-top: 4px; font-size: 1rem }
 .case-layout { display: grid; grid-template-columns: 58fr 37fr; gap: 5%; margin: 34px 0 44px }
 .case .preview { width: 100% }
-figcaption { margin: 12px 0 }
+figcaption { margin: 12px 0; font-size: .93rem; color: var(--secondary) }
 .case-text h2 { font-size: 1.15rem; letter-spacing: -.023em }
 .case-text p { margin-top: 13px; line-height: 1.54 }
 .case-text p:last-child { color: var(--ink) }
@@ -212,11 +191,6 @@ dl div + div { margin-top: 22px }
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
     }
-    .pursuits img {
-      animation: settle-picture linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
   }
   ::view-transition-group(*) { animation-duration: .45s; animation-timing-function: var(--ease) }
   ::view-transition-old(root) { animation: leave .125s ease-out both }
@@ -229,7 +203,6 @@ dl div + div { margin-top: 22px }
   32%,68% { transform: none; filter: saturate(1) }
   100% { transform: scale(1.035) translateY(-1%); filter: saturate(.7) }
 }
-@keyframes settle-picture { from { clip-path: inset(0 0 7% 0) } to { clip-path: inset(0) } }
 @keyframes leave { to { opacity: 0 } }
 @keyframes arrive { from { opacity: 0; transform: translateX(12px) } }
 
@@ -243,15 +216,12 @@ dl div + div { margin-top: 22px }
   .case-layout { grid-template-columns: 54fr 43fr; gap: 3% }
   .case { padding-top: 30px }
   .decisions details { --label: 25% }
-  .pursuits { gap: 8px }
-  .pursuits button { font-size: .93rem }
 }
 @media (max-width: 760px) {
   .intro .intro-social { display: none }
   .intro .small-resume { display: flex }
   .name.large,.name { font-size: 1.25rem }
 
-  .life-intro { margin-bottom: 25px }
 }
 @media (max-width: 700px) {
   body { font-size: 1rem }
@@ -271,14 +241,6 @@ dl div + div { margin-top: 22px }
   .decisions summary { grid-template-columns: 1fr; gap: 6px; padding: 15px 25px 15px 0 }
   .decisions details p { padding-inline: 0 25px }
   .decisions details + details { border-top: 1px solid var(--rule) }
-  .pursuits { padding: 6px; margin: -6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; min-height: 0; align-items: start; gap: 10px }
-  .pursuits button,.pursuits button[aria-pressed="true"] { flex: 0 0 min(56%,240px); scroll-snap-align: start; font-size: 1rem }
-  .pursuits img { max-height: 330px }
-  .pursuits button:not([aria-pressed="true"]) img { filter: saturate(.77) }
-  .caption { grid-template-columns: 1fr; gap: 5px; margin-top: 15px }
-  .caption span,.caption small { grid-area: auto; text-align: left }
-  .caption p { grid-row: 2 }
-  .album-controls { font-size: .92rem }
   .case { padding-top: 28px }
   .case-layout { grid-template-columns: 1fr; gap: 26px; margin: 20px 0 32px }
   .case-text { display: flex; flex-direction: column }
