@@ -51,32 +51,50 @@ export const projects = [
   work[0],
   {
     name: 'AgenticRPC',
+    slug: 'agenticrpc',
+    illustration: true,
+    alt: 'Illustration of a robotic hand paying a server for one request.',
     category: 'In development',
     summary: 'I’m building a way for AI agents to pay for each request to Instanodes using x402. They won’t need an API key or a subscription.',
   },
   {
     name: 'Vuelo',
+    slug: 'vuelo',
+    illustration: true,
+    alt: 'Illustration of a clinician reviewing notes on a clipboard beside a stethoscope.',
     category: 'AI for doctors, 2024',
     summary: 'I evaluated GPT, Claude, Grok, Llama and Amazon Bedrock for quality, safety and cost. We shipped months earlier by starting with prescription drafts and patient histories.',
   },
   {
     name: 'Voice AI Agent',
+    slug: 'voice-ai',
+    illustration: true,
+    alt: 'Illustration of a call centre headset with a speech waveform.',
     category: 'Call centres',
     summary: 'I built a prototype with our CTO. We paired a fine-tuned model with speech recognition and text-to-speech so it could take calls.',
   },
   work[1],
   {
     name: 'Asset tokenisation',
+    slug: 'asset-tokenisation',
+    illustration: true,
+    alt: 'Illustration of an open vault beside a token and a certificate.',
     category: 'Public sector',
     summary: 'I worked on a platform for a UAE Government entity to issue digital assets and show proof of reserves across blockchain networks.',
   },
   {
     name: 'Perpetuals exchange',
+    slug: 'perpetuals',
+    illustration: true,
+    alt: 'Illustration of a trading monitor with candlesticks and a stack of coins.',
     category: 'Trading',
     summary: 'I wrote requirements for a dYdX-based exchange with USDC margin and spot trading.',
   },
   {
     name: 'Qubetics',
+    slug: 'qubetics',
+    illustration: true,
+    alt: 'Illustration of three validators connected around a verification mark.',
     category: 'Blockchain infrastructure, 2024',
     summary: 'I designed how people use multiple networks, run validators and stake tokens.',
     url: 'https://www.qubetics.com/',
@@ -92,6 +110,9 @@ export const projects = [
   },
   {
     name: 'Vine Labs',
+    slug: 'vine-labs',
+    illustration: true,
+    alt: 'Illustration of a bridge connecting two small virtual worlds.',
     category: 'Metaverse',
     summary: 'I built modules that let metaverse applications work across different blockchains.',
   },
@@ -99,9 +120,31 @@ export const projects = [
 ]
 
 export const skills = [
-  ['Product', 'Strategy, roadmaps, customer research, prioritisation, pricing and packaging, product requirements, user stories, acceptance criteria, API design, go-to-market, funnel metrics, stakeholder management and Scrum.'],
-  ['Fintech and infrastructure', 'Payment gateways, Stripe, invoicing, stablecoins, Circle CCTP, Fireblocks, lending, P2P marketplaces, asset tokenisation, RPC and node infrastructure, EVM, Substrate, Cosmos and x402.'],
-  ['AI and tools', 'Generative AI, model evaluation, guardrails, AI agents, speech recognition and synthesis, n8n, Claude Code, Codex, Jira, Confluence, Figma, Postman and Swagger.'],
+  {
+    area: 'Product management',
+    example: 'Instanodes',
+    items: ['Customer research', 'Strategy and roadmaps', 'Pricing and packaging', 'Prioritisation', 'Go-to-market planning', 'Funnel metrics'],
+  },
+  {
+    area: 'Payments and markets',
+    example: 'Perpetuals exchange',
+    items: ['Payment gateways and Stripe', 'Invoicing', 'Stablecoins and Circle CCTP', 'Custody with Fireblocks', 'Lending and P2P trading', 'Asset tokenisation'],
+  },
+  {
+    area: 'Infrastructure and APIs',
+    example: 'AgenticRPC',
+    items: ['API design', 'RPC and node infrastructure', 'EVM, Substrate and Cosmos', 'x402 payments', 'Postman and Swagger'],
+  },
+  {
+    area: 'Applied AI',
+    example: 'Vuelo',
+    items: ['Generative AI', 'Model evaluation and tuning', 'Guardrails and clinician review', 'AI agents and n8n', 'Speech recognition and synthesis', 'Claude Code and Codex'],
+  },
+  {
+    area: 'Delivery',
+    example: 'Blockmaze',
+    items: ['Product requirements', 'User stories and acceptance criteria', 'Stakeholder management', 'Scrum', 'Jira and Confluence', 'Figma'],
+  },
 ]
 
 export const certifications = [

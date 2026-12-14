@@ -1,17 +1,43 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { contact } from '../data/story'
 import Sound from './Sound'
 
-const links = [['Work', '/#work'], ['Life', '/#life'], ['Résumé', '/resume'], ['Contact', '#contact']]
+const Terminal = lazy(() => import('./Terminal'))
+const links = [['Work', '/#work'], ['Life', '/#life'], ['Résumé', '/resume'], ['Terminal', null], ['Contact', '#contact']]
 
 export function Header() {
   const { pathname, hash } = useLocation()
   const home = pathname === '/'
   const [section, setSection] = useState(pathname === '/resume' ? 'resume' : 'work')
   const [compact, setCompact] = useState(false)
-  const menu = useRef()
-  const title = home ? <h1>Shivam Pandiya</h1> : 'Shivam Pandiya'
+  const [terminal, setTerminal] = useState(false)
+  const [shortcutEnabled, setShortcutEnabled] = useState(true)
+  const identity = home || pathname === '/resume'
+  const trigger = useRef(null)
+
+  useEffect(() => {
+    try { setShortcutEnabled(localStorage.getItem('terminal-shortcut') !== 'off') } catch { /* Use the session preference. */ }
+  }, [])
+
+  function toggleShortcut() {
+    try { localStorage.setItem('terminal-shortcut', shortcutEnabled ? 'off' : 'on') } catch { /* Storage is optional. */ }
+    setShortcutEnabled(previous => !previous)
+  }
+
+  useEffect(() => {
+    if (!shortcutEnabled) return
+    function shortcut(event) {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.repeat
+        || event.isComposing || event.defaultPrevented || event.target.isContentEditable
+        || event.target.closest('input, textarea, select') || document.querySelector('dialog[open]')) return
+      event.preventDefault()
+      trigger.current.focus({ preventScroll: true })
+      setTerminal(true)
+    }
+    document.addEventListener('keydown', shortcut)
+    return () => document.removeEventListener('keydown', shortcut)
+  }, [shortcutEnabled])
 
   useEffect(() => {
     const life = document.getElementById('life')
@@ -31,40 +57,37 @@ export function Header() {
     }
   }, [pathname, hash])
 
-  function closeMenu(event) {
-    if (event.target.closest('a')) menu.current.open = false
-  }
-  const nav = (
-    <nav aria-label="Main" onClick={closeMenu}>
-      {links.map(([label, to]) => (
-        <Link key={to} to={to} viewTransition={!to.startsWith('#') && to.split('#')[0] !== pathname}
-          state={{ sectionLink: to.startsWith('#') || (home && to.includes('#')) }}
-          aria-current={to.endsWith(section) ? 'location' : undefined}>
-          {label}
-        </Link>
-      ))}
-    </nav>
-  )
-
   return (
-    <header className={compact ? 'compact' : ''}>
-      <div className="wrap bar">
-        <Link to="/" viewTransition className={'name' + (home || pathname === '/resume' ? ' large' : '')}>{title}</Link>
-        <div className="desktop">{nav}</div>
-        <Sound />
-        <details className="mobile-menu" ref={menu}
-          onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) menu.current.open = false }}
-          onKeyDown={event => {
-            if (event.key === 'Escape') {
-              menu.current.open = false
-              menu.current.querySelector('summary').focus()
-            }
-          }}>
-          <summary>Menu</summary>
-          {nav}
-        </details>
-      </div>
-    </header>
+    <>
+      <header className={compact ? 'compact' : ''}>
+        <div className="wrap bar">
+          <Link to="/" viewTransition className={'name' + (identity ? ' large' : '')}>
+            {identity ? (
+              <>
+                <h1>Shivam Pandiya{!home && <span className="sr-only"> résumé</span>}</h1>
+                <span className="title">Product Manager</span>
+              </>
+            ) : 'Shivam Pandiya'}
+          </Link>
+          <nav aria-label="Main">
+            {links.map(([label, to]) => to ? (
+              <Link key={to} to={to} viewTransition={!to.startsWith('#') && to.split('#')[0] !== pathname}
+                state={{ sectionLink: to.startsWith('#') || (home && to.includes('#')) }}
+                aria-current={to.endsWith(section) ? 'location' : undefined}>
+                <span>{label}</span>
+              </Link>
+            ) : (
+              <button key={label} type="button" aria-haspopup="dialog" aria-keyshortcuts={shortcutEnabled ? '/' : undefined}
+                ref={trigger} title={shortcutEnabled ? 'Open terminal (/)' : 'Open terminal'} onClick={() => setTerminal(true)}>
+                <span>{label}</span>
+              </button>
+            ))}
+          </nav>
+          <Sound />
+        </div>
+      </header>
+      {terminal && <Suspense fallback={null}><Terminal shortcutEnabled={shortcutEnabled} toggleShortcut={toggleShortcut} onClose={() => setTerminal(false)} /></Suspense>}
+    </>
   )
 }
 

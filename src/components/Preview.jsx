@@ -4,10 +4,10 @@ const widths = { instanodes: 1200, blockmaze: 1064, tomi: 898, "ai-slop-detector
 
 export function Preview({ project, large = false, eager = false, compact = false }) {
   const { slug, alt } = project
-  const path = '/work-images/' + slug
+  const path = (project.illustration ? '/artwork/' : '/work-images/') + slug
   const transitioning = useViewTransitionState('/work/' + slug)
   const sizes = compact ? '(max-width: 700px) 94vw, 258px' : large ? '610px' : '(max-width: 700px) 94vw, (max-width: 1072px) 45vw, 478px'
-  const width = widths[slug]
+  const width = project.illustration ? 880 : widths[slug]
   return (
     <span className={'preview ' + slug} style={{ viewTransitionName: transitioning ? 'preview-' + slug : 'none' }}>
       <img src={path + '.webp'} alt={alt} sizes={sizes}

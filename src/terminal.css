@@ -1,0 +1,73 @@
+html:has(.terminal[open]) { overflow: hidden }
+.terminal {
+  padding: 0; width: min(810px, 94vw); height: min(600px, var(--visible-height, 100dvh) - 34px); max-width: none; max-height: none;
+  position: fixed; inset: var(--visible-top, 0px) 0 auto; margin: 0 auto;
+  margin-top: max(17px, (var(--visible-height, 100dvh) - 600px)/2);
+  border: 1px solid #bfcad6; border-radius: 7px; color: var(--ink); background: #fafbfc;
+  box-shadow: 0 18px 72px #0a162938; font: 400 .91rem/1.57 var(--mono);
+}
+.terminal[open] { animation: clarify .2s ease-out }
+.terminal::backdrop { background: rgb(19 27 41 / 54%) }
+.terminal-body { height: 100%; display: grid; grid-template-rows: auto auto minmax(0,1fr) auto auto }
+.terminal-title,.terminal-status,.terminal form,.terminal form label { display: flex; align-items: center; justify-content: space-between }
+.terminal-title { padding: 5px 9px 5px 20px; border-bottom: 1px solid var(--rule); background: white }
+.terminal h2 { font: 600 1.1rem/1.4 "Instrument Sans", sans-serif; letter-spacing: -.025em }
+.terminal-title button,.terminal form button { width: 40px; height: 40px; flex: none; font-size: 1.5rem; line-height: 1 }
+.terminal-title button:hover,.terminal form button:hover { color: var(--blue); background: #e6f2fc }
+.terminal-status { padding: 7px 20px; font-size: .825rem; color: var(--secondary); border-bottom: 1px solid var(--rule) }
+.terminal-log {
+  position: relative; overflow: auto; overscroll-behavior: contain; padding: 0 20px 14px;
+  background: radial-gradient(#e4eaf0 .85px, transparent .95px) 0 0/15px 15px, white;
+  scrollbar-width: thin; overflow-wrap: anywhere
+}
+.terminal :focus-visible { outline-offset: 1px }
+.terminal-log:focus-visible { outline-offset: -3px }
+.entry { padding: 15px 0 5px }
+.entry > * + * { margin-top: 5px }
+.entry strong { font-weight: bold }
+.entry strong.who { font-size: 1.35rem }
+.entry button,.terminal a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; min-height: 26px }
+.entry button:hover,.terminal a:hover { background: #d7ebfe }
+.terminal-links,.profile { display: flex; gap: 4px 22px; flex-wrap: wrap }
+.profile pre { margin: 0; color: var(--blue); font: inherit }
+.project-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 15px; justify-items: start }
+.command-guide > div { display: grid; grid-template-columns: 12rem auto; gap: 10px }
+.command-guide div + div { margin-top: 4px }
+.command-guide :is(dt,dd) { font: inherit; margin: 0 }
+.prompt { color: var(--blue); white-space: nowrap; font-weight: 600 }
+.prompt span { color: #626b78; font-weight: 400 }
+.query { margin-bottom: 8px; animation: enter-command .22s steps(12) }
+@keyframes enter-command { from { clip-path: inset(0 95% 0 0) } to { clip-path: inset(0) } }
+.terminal form { border-top: 1px solid var(--rule); padding: 8px 10px 0 20px }
+.terminal form label { gap: 10px; flex: 1; min-width: 0 }
+.terminal form input { background: transparent; color: var(--ink); padding: 8px 2px; width: 100%; min-width: 0; font: 1rem var(--mono); border: none; border-bottom: 2px solid #b8c4cf }
+.terminal form input::placeholder { color: #525c68 }
+.terminal form input:focus { outline: none; border-bottom-color: var(--blue); background: #edf5fd }
+.quick { font-size: .81rem; padding: 9px 20px 14px }
+.quick > div:first-of-type { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin: 6px 0 9px }
+.quick button { padding: 6px 8px; border: 1px solid #bfcad6; border-radius: 4px; font-size: .84rem; color: #153b60; background: white }
+.quick button:is(:hover,:focus-visible) { background: #d8ebff; border-color: var(--blue) }
+.keys { display: flex; align-items: center; gap: 19px; color: var(--secondary); margin-top: 12px }
+.keys label { display: flex; align-items: center; gap: 6px; margin-left: auto; cursor: pointer }
+.keys input { accent-color: var(--blue); width: 15px; height: 15px }
+.keys kbd { padding: 1px 4px; border: 1px solid #c5d1de; border-radius: 3px; color: var(--ink); background: white }
+.terminal.short :is(.terminal-status,.quick) { display: none }
+.terminal.short .terminal-body { grid-template-rows: auto minmax(0,1fr) auto }
+@media (max-width: 650px) {
+  .terminal { height: min(695px, var(--visible-height, 100dvh) - 24px); margin-top: max(12px, (var(--visible-height, 100dvh) - 695px)/2); font-size: .83rem }
+  .terminal-log,.quick,.terminal-status { padding-inline: 12px }
+  .terminal-title,.terminal form { padding-left: 12px }
+  .terminal-status,.keys > span { display: none }
+  .keys { margin-top: 6px }
+  .terminal-body { grid-template-rows: auto minmax(0,1fr) auto auto }
+  .terminal form label .prompt { font-size: 0 }
+  .terminal form label .prompt span { font-size: 1rem }
+  .quick button { font-size: .78rem; padding: 6px }
+  .quick > div:first-of-type { display: flex; flex-wrap: wrap; margin-bottom: 0 }
+  .command-guide > div { grid-template-columns: 1fr; gap: 0 }
+  .project-list { grid-template-columns: 1fr }
+}
+@media (max-height: 500px) {
+  .terminal-status,.quick { display: none }
+  .terminal-body { grid-template-rows: auto minmax(0,1fr) auto }
+}

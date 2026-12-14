@@ -36,4 +36,10 @@ The previews show what a visitor can see on the public sites. They do not establ
 - [AI Slop Detector](https://www.skills.sh/defitanjiro/ai-slop-detector/ai-slop-detector) shows the installation listing. The main link goes to [the repository](https://github.com/DefiTanjiro/ai-slop-detector).
 - [BlockDAG](https://blockdag.network/product/blockdagx1) shows the X1 product image.
 
-Clinical, invoicing and competition entries stay text only until suitable public or redacted images are available.
+## Follow-up changes on 14 December
+
+- [Dhruv Deora](https://www.dhruvdeora.com/) uses a strip of coloured labels with a small tilt, raised edge and custom pointer on hover. The portfolio uses five sticky labels with a separate row on small screens. The yellow label opens the terminal.
+- [Adhyan Negi](https://adhyan-25.vercel.app/?share=20261212) offers a terminal overlay with slash access, tappable commands, history and completion. The local implementation keeps these interactions and answers queries from the portfolio data. React loads it on demand.
+- The pixel cat sleeps above Selected work. Hover, focus, click or tap to play. It bats a ball of yarn, flicks its tail and shows a heart. I drew it on a 54 by 26 grid in SVG.
+- Show the role and its actual dates together. The two roles at Antier share a timeline. Repeat this grouping in the two-page PDF.
+- Skills now link to project examples. Each of the 12 project entries has an image. I used ChatGPT image generation for seven concept illustrations, including Vuelo. These represent product use cases. The five original previews remain in place. See [the prompts and file names](../../PROJECT-ARTWORK.md).

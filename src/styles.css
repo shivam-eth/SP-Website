@@ -1,3 +1,4 @@
+@import "./interactions.css";
 @font-face {
   font-family: "Instrument Sans";
   font-weight: 400 700;
@@ -17,7 +18,7 @@
   background: white;
   font-weight: 460;
   line-height: 1.44;
-  scroll-padding-top: 94px;
+  scroll-padding-top: var(--anchor-space, 94px);
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
@@ -50,31 +51,8 @@ a:hover,.text-link:hover,summary:hover { color: var(--ink); text-underline-offse
 .skip:focus { position: fixed; top: 8px; left: 10px; padding: 8px; background: white; z-index: 5 }
 .links { display: flex; column-gap: 28px; row-gap: 8px; align-items: center; flex-wrap: wrap }
 .links a,.text-link { display: inline-flex; align-items: center; min-height: 32px }
-.links .small-resume,.mobile-menu { display: none }
+.links .small-resume { display: none }
 
-/* The navigation rail stays in flow as the name gets smaller. */
-header { position: sticky; top: -18px; background: white; z-index: 3; box-shadow: 0 1px transparent; transition: box-shadow .22s }
-.bar { display: flex; align-items: center; padding-top: 36px; position: relative; height: 79px }
-header.compact { box-shadow: 0 1px var(--rule) }
-header.compact .bar > * { translate: 0 -9px }
-.bar > * { transition: translate .3s var(--ease) }
-.bar .name { margin-right: auto; line-height: 1.15; font-weight: 620; font-size: 1.16rem; letter-spacing: -.032em; color: var(--ink); text-decoration: none; transform-origin: left; transition: transform .32s var(--ease), translate .3s var(--ease) }
-.name h1 { font: inherit; letter-spacing: inherit }
-.name.large { font-size: 2rem }
-.compact .name.large { transform: scale(.62) }
-nav { display: flex; gap: 38px }
-nav a { display: block; font-size: .98rem; padding-block: 10px; text-decoration-color: transparent; color: var(--ink); font-weight: 510 }
-nav a[aria-current], nav a:hover { text-decoration-color: var(--blue); text-underline-offset: .38em }
-.sound { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-left: 36px; width: 100px; font-size: .9rem; color: var(--secondary); min-height: 44px }
-.sound svg { fill: none; stroke: currentColor; stroke-width: 1.5px; stroke-linecap: round }
-.sound path { transform-origin: center; transition: transform .24s var(--ease) }
-.sound[aria-pressed="true"] { color: var(--blue) }
-.sound[aria-pressed="true"] path:nth-child(even) { transform: scaleY(1.45) }
-.sound[aria-pressed="true"] path:nth-child(odd) { transform: scaleY(.55) }
-.sound:hover path { animation: pluck .36s var(--ease) }
-.sound path:nth-child(even) { animation-delay: .05s }
-@keyframes pluck { 40% { transform: scaleY(.28) } }
-.title { font-size: 1.07rem; line-height: 1.4; font-weight: 510; color: var(--blue); letter-spacing: -.005em }
 .intro { margin: 30px 0 29px; display: grid; grid-template-columns: minmax(0, 575px) 296px; justify-content: space-between; gap: 40px }
 .intro > p { color: var(--ink); font-size: 1.21rem; line-height: 1.46; letter-spacing: -.012em }
 .availability { padding-top: 7px }
@@ -157,12 +135,53 @@ figcaption { margin: 12px 0 }
 .resume section { border-top: 1px solid var(--rule); padding-top: 28px }
 .resume section + section { margin-top: 54px }
 .split { display: grid; grid-template-columns: 23% 1fr; column-gap: 3% }
-.job + .job { margin-top: 39px }
+.job + .job { margin-top: 38px; padding-top: 30px; border-top: 1px solid var(--rule) }
+.job h3 { font-size: 1.24rem; font-weight: 620 }
+.roles { margin: 13px 0 16px; width: fit-content }
+.role {
+  display: grid; grid-template-columns: minmax(14.5rem, auto) 1fr;
+  align-items: baseline; column-gap: 20px; padding-left: 19px; position: relative;
+}
+.role + .role { margin-top: 9px }
+.role::before {
+  content: ""; position: absolute; top: .48em; left: 0;
+  width: 8px; height: 8px; border: 2px solid var(--blue); border-radius: 50%;
+  box-sizing: border-box; background: white;
+}
+.role:first-child:not(:last-child)::before { background: var(--blue) }
+.role:not(:last-child)::after {
+  content: ""; position: absolute; top: calc(.48em + 8px); left: 3px;
+  height: calc(100% + 1px); width: 2px; background: #b1c9dc;
+}
+.role strong { font-weight: 540 }
+.role span { font-size: 1rem; font-weight: 540; font-variant-numeric: tabular-nums; color: var(--blue) }
+.skill-group {
+  display: grid; grid-template-columns: 26% 1fr; padding: 24px 0;
+  align-items: baseline;
+}
+.skill-group + .skill-group { border-top: 1px solid var(--rule) }
+.skill-group:last-child { padding-bottom: 0 }
+.skill-group h3 { margin-right: 16px; font-size: 1.08rem }
+.skill-group a { font-size: .93rem; display: inline-block; padding: 7px 0 }
+.skill-group ul {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px;
+  list-style: none; padding: 0;
+}
+.skill-group li { padding-left: 15px; position: relative; font-size: 1rem }
+.skill-group li::before { content: ""; position: absolute; top: .61em; left: 0; width: 5px; height: 5px; background: #6785a0 }
+@media (max-width: 700px) {
+  .role { grid-template-columns: 1fr; row-gap: 1px }
+  .role + .role { margin-top: 14px }
+  .role span { font-size: .97rem }
+  .skill-group { grid-template-columns: 1fr; gap: 10px; padding: 19px 0 }
+  .skill-group > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between }
+  .skill-group ul { gap: 6px 12px }
+}
+@media (max-width: 510px) {
+  .skill-group ul { grid-template-columns: 1fr }
+}
 .pair { gap: 6px 16px }
 .pair span { font-size: .97rem; color: var(--secondary) }
-.role { margin-top: 10px }
-.role + .role { margin-top: 5px }
-.role strong { font-weight: 520 }
 .job ul { padding-left: 19px; margin: 18px 0 0 }
 .job li { padding-left: 2px }
 .job li::marker { font-size: .7em }
@@ -215,9 +234,6 @@ dl div + div { margin-top: 22px }
 
 @media (max-width: 920px) {
   .wrap { width: calc(100% - 56px) }
-  nav { gap: 24px }
-  .name.large { font-size: 1.65rem }
-  .sound { margin-left: 24px }
   .intro { grid-template-columns: 1fr 261px; gap: 6% }
   .intro > p { font-size: 1.125rem }
   .availability { padding-top: 2px; font-size: 1rem }
@@ -230,23 +246,12 @@ dl div + div { margin-top: 22px }
   .pursuits button { font-size: .93rem }
 }
 @media (max-width: 760px) {
-  .desktop,.intro .intro-social { display: none }
+  .intro .intro-social { display: none }
   .intro .small-resume { display: flex }
-  .mobile-menu { display: block }
-  .mobile-menu { margin-left: 17px }
-  .mobile-menu summary { padding: 11px 0; font-size: .97rem }
-  .mobile-menu nav { position: absolute; top: calc(100% + 1px); background: white; inset-inline: 0; border-bottom: 1px solid var(--rule); padding: 10px 0 14px; justify-content: space-between; gap: 10px }
-  .mobile-menu nav a { font-size: .95rem }
-  .mobile-menu[open] summary { color: var(--blue); text-decoration: underline; text-underline-offset: .3em }
-  header .bar .mobile-menu { translate: none }
   .sound { font-size: .85rem; width: auto; margin-left: 10px; gap: 5px }
   .sound svg { width: 17px }
-  .bar { padding-top: 17px; height: 60px }
-  header { top: -3px }
   .name.large,.name { font-size: 1.25rem }
-  .compact .name.large { transform: scale(.92) }
-  header.compact .bar > * { translate: none }
-  :root { scroll-padding-top: 78px }
+
   .life-intro { margin-bottom: 25px }
 }
 @media (max-width: 700px) {
@@ -286,7 +291,6 @@ dl div + div { margin-top: 22px }
   .split,.project-row { grid-template-columns: minmax(0,1fr); row-gap: 20px }
   .pair span { font-size: .87rem }
   .pair,.project-row .pair { column-gap: 8px }
-  .role strong { font-size: .96rem }
   .job + .job { margin-top: 30px }
   .project-info { grid-column: 1 }
   .project-info p { margin-top: 6px }
@@ -301,8 +305,6 @@ dl div + div { margin-top: 22px }
   .bar .name { font-size: 1.12rem }
   .sound svg { display: none }
   .sound { font-size: .8rem }
-  .mobile-menu { margin-left: 12px }
-  .mobile-menu summary,.mobile-menu nav a { font-size: .92rem }
   .work-card h3 { font-size: 1.02rem }
   .source { font-size: .815rem }
   .contact-row .links { column-gap: 16px; font-size: .94rem }
@@ -316,7 +318,7 @@ dl div + div { margin-top: 22px }
 @media print {
   header { position: static }
   .bar .name.large { transform: none }
-  .desktop,.mobile-menu,.sound,.resume-intro a,.copy,.social,.preview,.job summary { display: none }
+  .sound,.resume-intro a,.copy,.social,.preview,.job summary { display: none }
   .wrap { width: 100% }
   .project-row,.split { display: block }
   .job,.project-row,dl div { break-inside: avoid }

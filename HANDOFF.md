@@ -39,6 +39,9 @@ Open [Home](http://127.0.0.1:4173/) and [Résumé](http://127.0.0.1:4173/resume)
 | Activities, captions and original photo imports | `src/data/life.js` |
 | Home, project and résumé layouts | `src/pages` |
 | Navigation, contact and copy action | `src/components/Chrome.jsx` |
+| Tape navigation, original SVG cat and motion | `src/interactions.css`, `src/components/PixelCat.jsx`, `public/tape-cursor.svg` |
+| Interactive terminal | `src/components/Terminal.jsx`, `src/terminal.css` |
+| Seven original concept illustrations | `public/artwork`, [prompt set](docs/PROJECT-ARTWORK.md) |
 | Opt-in sound and lazy synthesis | `src/components/Sound.jsx`, `src/components/tick.js` |
 | Product previews and gallery | `src/components/Preview.jsx`, `src/components/home/Life.jsx` |
 | Responsive layout, colour, view timelines and reduced motion | `src/styles.css` |
@@ -49,6 +52,10 @@ Open [Home](http://127.0.0.1:4173/) and [Résumé](http://127.0.0.1:4173/resume)
 Replace the source PDF in place. The browser saves it as `Shivam_Pandiya_Product_Manager_Resume.pdf`. Check it against the web résumé after copy edits. The PDF includes the phone number from the previous PDF. The page lists email and profile links. The social share image is a 1200 by 630 capture of the opening section. Refresh it when the first screen changes.
 
 ## Interaction decisions
+
+- The five coloured navigation labels have fixed hit areas. They stay visible on a second row on phones. The pixel cat sits on the edge of Selected work. It reacts to hover, focus, click or tap. Reduced motion switches to a still expression.
+- Choose Terminal or press / for local portfolio commands. Try help, projects vuelo, skills, ls, cat, resume or neofetch. Tab completes a unique prefix. Arrow keys recall commands and Escape closes the dialog. Visitors can turn off the slash shortcut in the terminal. The terminal never sends queries to a shell, an API or storage. Only the shortcut preference persists.
+- The résumé pairs each role with its dates. Skills link to examples via project slugs. Five public previews use public/work-images. The seven illustrations use public/artwork. Each one has 480px and 880px versions and an alt description identifying it as an illustration.
 
 - React Router uses browser view transitions to carry a project thumbnail into its case and to move between Home and Résumé. Native CSS scroll timelines adjust the work previews and crop of each Life photo. Browsers without those features get static artwork and ordinary links.
 - Motion Mini handles the geometry change between selected photographs on wide screens. Phones get a native swipeable strip. Click the selected activity or use the album link to open all eleven originals. Arrow keys change photos and Escape returns focus.
@@ -74,9 +81,9 @@ I ran Lighthouse 12.8.2 against the local production preview in headless Chrome 
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
 |---|---:|---:|---:|---:|---:|---:|
-| Home, mobile | 97 | 100 | 100 | 100 | 2.5s | 0 |
+| Home, mobile | 96 | 100 | 100 | 100 | 2.7s | 0 |
 | Home, desktop | 100 | 100 | 100 | 100 | 0.5s | 0 |
-| Résumé, mobile | 98 | 100 | 100 | 100 | 2.1s | 0 |
+| Résumé, mobile | 97 | 100 | 100 | 100 | 2.6s | 0 |
 | Résumé, desktop | 100 | 100 | 100 | 100 | 0.4s | 0 |
 
-Chrome passed all six routes at widths of 320, 375, 768, 1024, 1440 and 1920px. No page overflowed horizontally. I checked headings, alt text, keyboard focus, case links, anchor navigation, next and back, direct visits with JavaScript off, the PDF bytes and file name, all album images, sound opt-in and persistence, reduced motion and the copy action. Axe reported no violations at 320 and 1440 on all routes or in the open menu and album. The AI Slop Detector source scan returned zero candidates. Repeat these checks after changing content or layout.
+Chrome passed all six routes at widths of 320, 375, 768, 1024, 1440 and 1920px. No page overflowed horizontally. I checked headings, alt text, keyboard focus, case links, anchor navigation, next and back, direct visits with JavaScript off, the PDF bytes and file name, all album images, sound opt-in and persistence, reduced motion and the copy action. Axe reported no violations at 320 and 1440 on all routes or in the terminal and album. The AI Slop Detector source scan returned zero candidates. Repeat these checks after changing content or layout.

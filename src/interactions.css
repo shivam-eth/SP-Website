@@ -1,0 +1,117 @@
+/* The navigation rail stays in flow as the name gets smaller. */
+header { position: sticky; background: white; z-index: 3; box-shadow: 0 1px transparent; transition: box-shadow .22s }
+.bar { display: flex; padding-top: 36px; position: relative }
+header.compact { box-shadow: 0 1px var(--rule) }
+.bar > * { transition: translate .3s var(--ease) }
+.bar .name { margin-right: auto; line-height: 1.15; font-weight: 620; font-size: 1.16rem; letter-spacing: -.032em; color: var(--ink); text-decoration: none; transform-origin: left; transition: transform .32s var(--ease), translate .3s var(--ease) }
+.name h1 { font: inherit; letter-spacing: inherit }
+.compact .name.large { transform: scale(.62) }
+.sound { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100px; font-size: .9rem; color: var(--secondary); min-height: 44px }
+.sound svg { fill: none; stroke: currentColor; stroke-width: 1.5px; stroke-linecap: round }
+.sound path { transform-origin: center; transition: transform .24s var(--ease) }
+.sound[aria-pressed="true"] { color: var(--blue) }
+.sound[aria-pressed="true"] path:nth-child(even) { transform: scaleY(1.45) }
+.sound[aria-pressed="true"] path:nth-child(odd) { transform: scaleY(.55) }
+.sound:hover path { animation: pluck .36s var(--ease) }
+.sound path:nth-child(even) { animation-delay: .05s }
+@keyframes pluck { 40% { transform: scaleY(.28) } }
+.title { font-size: 1.07rem; line-height: 1.4; font-weight: 510; color: var(--blue); letter-spacing: -.005em }
+/* A strip of stationery. The link's hit box stays put while its label moves. */
+:root { --mono: ui-monospace, Menlo, Consolas, monospace }
+.bar nav { display: flex; align-items: center; justify-content: center; gap: clamp(10px,1.35vw,17px) }
+.bar nav > * {
+  --paper: #c6e5fb; --lit: #8fd6ff; --edge: #3699cf; --turn: -1.7deg;
+  display: flex; align-items: center; justify-content: center;
+  font: 500 .99rem/1.2 var(--mono); letter-spacing: -.03em;
+  text-decoration: none; text-transform: uppercase; height: 44px;
+  color: #3e3e48; cursor: url('/tape-cursor.svg') 2 2, pointer;
+}
+.bar nav > :nth-child(2) { --paper: #e9d6e6; --lit: #ebbcde; --edge: #c78fb7; --turn: 2deg }
+.bar nav > :nth-child(3) { --paper: #eaf6c5; --lit: #d3fa87; --edge: #99b754 }
+.bar nav > :nth-child(4) { --paper: #f8e9af; --lit: #ffe170; --edge: #c5a83a; --turn: 1.4deg }
+.bar nav > :nth-child(5) { --paper: #fad4b8; --lit: #ffb78a; --edge: #d58658; --turn: -1deg }
+.bar nav span {
+  display: block; background-color: var(--paper); padding: .24em .41em .2em;
+  box-shadow: inset 0 0 5px 1px #ffffffa8;
+  transition: transform .19s var(--ease), color .15s, background-color .15s, box-shadow .19s;
+}
+.bar nav > [aria-current] span {
+  color: #14191e; background-color: var(--lit);
+  box-shadow: inset 0 0 5px 1px #ffffff9e, 0 2px 0 var(--edge);
+}
+.bar nav > :is(:hover, :focus-visible) span {
+  background-color: var(--lit); color: #0e1015; transform: translateY(-4px) rotate(var(--turn)) scale(1.045);
+  box-shadow: inset 0 0 5px 1px #ffffffad, 0 5px 0 var(--edge), 0 9px 17px -4px #15191f42;
+}
+.bar nav > :active span { transform: translateY(1px); box-shadow: inset 0 0 4px #ffffffb3, 0 1px 0 var(--edge) }
+.bar .name.large { font-size: 2rem }
+.bar .title { display: block; padding-top: 4px; transition: opacity .18s }
+.bar nav { margin-right: auto }
+.bar { align-items: start; height: 102px }
+header { top: -34px }
+header:not(.compact) .bar .name:not(.large) { padding-block: 10px }
+header.compact .bar > .name { translate: 0 21px }
+header.compact .bar > :is(nav,.sound) { translate: 0 9px }
+.compact .name.large { transform-origin: top left }
+.compact .title { opacity: 0 }
+.bar .sound { margin-left: 0; justify-content: end }
+@media (max-width: 920px) {
+  .bar .name.large { font-size: 1.55rem }
+  .bar .name.large .title { font-size: 1rem }
+  .bar nav > * { font-size: .88rem }
+  .bar .sound { width: auto }
+}
+@media (max-width: 760px) {
+  .bar {
+    display: grid; grid-template-columns: minmax(0,1fr) auto;
+    align-items: center; height: auto; row-gap: 6px; padding: 14px 0 4px;
+  }
+  .bar .name.large { font-size: 1.25rem }
+  .bar nav > * { min-width: 0 }
+  .bar .title { padding-top: 2px; font-size: .95rem }
+  header { top: -8px }
+  header.compact .bar > :is(.name, nav, .sound) { translate: none }
+  .compact .name.large { transform: none }
+  .compact .title { opacity: 1 }
+  .bar nav { grid-column: 1/-1; grid-row: 2; width: min(100%, 446px); gap: 0; justify-content: space-between }
+  .bar nav > * { font-size: clamp(.74rem, 3.65vw, .93rem) }
+  .bar nav span { padding-inline: .31em }
+  :root { --anchor-space: 127px }
+}
+@media (max-width: 380px) {
+  .bar .name.large { font-size: 1.14rem }
+}
+
+/* The cat bats the ball once per interaction. */
+.work-heading { position: relative }
+.pixel-cat {
+  position: absolute; bottom: -18px; right: 13px; z-index: 1;
+  width: 108px; display: block; color: var(--ink); touch-action: manipulation
+}
+.pixel-cat svg { display: block; overflow: visible; width: 100% }
+.awake,.cat-heart { opacity: 0 }
+.play .cat-head { animation: look-up 1.65s steps(4) }
+.play .awake,.play .cat-heart { animation: attention 1.65s steps(1) }
+.play .sleep { animation: eyes-shut 1.65s steps(1) }
+.play .tail { transform-origin: 42px 22px; animation: tail-flick .38s steps(3) 4 }
+.play .paw { animation: bat .49s steps(4) .12s 2 }
+.play .yarn { transform-origin: 6px 23px; animation: bounce .49s steps(7) .28s 2 }
+.play .cat-heart { animation: pleased 1.65s steps(4) }
+@keyframes look-up { 14%,72% { transform: translate(-1px,-4px) } 48% { transform: translate(-3px,-2px) } }
+@keyframes attention { 5%,86% { opacity: 1 } }
+@keyframes eyes-shut { 5%,86% { opacity: 0 } }
+@keyframes tail-flick { 50% { transform: rotate(-31deg) } }
+@keyframes bat { 40%,58% { transform: translate(-8px,-2px) } }
+@keyframes bounce { 40% { transform: translate(-6px,-10px) rotate(-120deg) } 75% { transform: translate(-2px,-2px) rotate(-210deg) } }
+@keyframes pleased { 0%,61% { opacity: 0 } 62% { opacity: 1 } 90% { transform: translateY(-5px); opacity: 1 } 100% { transform: translateY(-7px); opacity: 0 } }
+@media (max-width: 700px) {
+  .pixel-cat { width: 86px; bottom: -16px; right: 10px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar nav > :is(:hover,:focus-visible) span { transform: none }
+  .pixel-cat:is(:hover,:focus-visible) :is(.awake,.cat-heart) { opacity: 1 }
+  .pixel-cat:is(:hover,:focus-visible) .sleep { opacity: 0 }
+}
+@media print {
+  .pixel-cat,.bar nav { display: none }
+}

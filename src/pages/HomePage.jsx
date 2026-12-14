@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
 import { contact, intro, work, decisions } from '../data/story'
 import { WorkCard } from '../components/Preview'
+import PixelCat from '../components/PixelCat'
 import Life from '../components/home/Life'
 
 export default function HomePage() {
   return (
     <>
-      <p className="title">Product Manager</p>
       <div className="intro">
         <p>{intro}</p>
         <div className="availability">
@@ -19,7 +19,7 @@ export default function HomePage() {
         </div>
       </div>
       <section id="work" aria-labelledby="work-title" tabIndex={-1}>
-        <h2 id="work-title">Selected work</h2>
+        <div className="work-heading"><h2 id="work-title">Selected work</h2><PixelCat /></div>
         <div className="work-grid">
           {work.map((project, index) => <WorkCard project={project} key={project.slug} index={index} />)}
         </div>

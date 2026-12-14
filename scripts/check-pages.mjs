@@ -35,3 +35,24 @@ assert.ok(resume.includes('Senior Product Owner') && resume.includes('2024 to pr
 const [, pdf] = resume.match(/href="([^"]+\.pdf)" download="Shivam_Pandiya_Product_Manager_Resume.pdf"/)
 assert.deepEqual(readFileSync('dist' + pdf), readFileSync('src/assets/Shivam_Pandiya_Resume.pdf'))
 console.log('Verified ' + pages.size + ' pages, including route content, internal links, images and the résumé PDF.')
+
+// Keep the text-only and visual versions of the résumé in sync.
+const { experiences, projects, skills } = await import('../src/data/resumeData.js')
+for (const { roles, duration } of experiences) {
+  for (const [role, date] of roles) {
+    assert.ok(resume.includes('<strong>' + role + '</strong><span>' + (date || duration) + '</span>'), role)
+  }
+}
+for (const { slug, illustration } of projects) {
+  const dir = illustration ? '/artwork/' : '/work-images/'
+  assert.ok(resume.includes('id="' + slug + '"'), slug)
+  for (const suffix of ['', '-small']) {
+    const src = dir + slug + suffix + '.webp'
+    assert.ok(resume.includes(src) && existsSync('dist' + src), src)
+  }
+}
+for (const { area, example } of skills) {
+  const project = projects.find(item => item.name === example)
+  assert.ok(project && resume.includes('href="/resume#' + project.slug + '"'), area)
+}
+console.log('Verified dates, skill examples and both image sizes for all ' + projects.length + ' projects.')
