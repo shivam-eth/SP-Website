@@ -14,7 +14,7 @@ for (const [path, html] of pages) {
   assert.ok(html.includes('rel="canonical" href="' + site + path + '"'), path)
   assert.equal(html.match(/<h1\b/g)?.length, 1, path)
   assert.match(html, /<main[^>]*>.+<\/main>/s)
-  assert.match(html, /<button[^>]+aria-label="Sound"[^>]+aria-pressed="false"/)
+  assert.match(html, /<button[^>]+aria-label="Sound"[^>]+aria-pressed="true"/)
   assert.match(html, /<button[^>]+aria-label="Open terminal"[^>]+aria-haspopup="dialog"/)
   assert.ok(html.includes('<span>Terminal</span>'), path)
   assert.ok(html.includes('href="' + contact.telegram + '"'), path)

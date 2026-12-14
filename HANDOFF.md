@@ -4,7 +4,7 @@ Updated 14 December 2026. The approved design and reference study live in [the p
 
 ## State
 
-- I built this on local branch `redesign/v3` from `redesign/2026` at `4144298f`. Vercel deployed `c1a6b2b5` from `main` on 14 December. The availability edit follows that deployment.
+- I built this on local branch `redesign/v3` from `redesign/2026` at `4144298f`. Vercel deploys from `main`. The availability edit shipped in `80514e81`.
 - Use Node 22.16 and pnpm 10.4.1. I removed a stale npm lockfile for a different dependency tree. The current lockfile is `pnpm-lock.yaml`.
 - Vite 6 builds seven static pages using React 19 and React Router 7. JavaScript hydrates the HTML. Visitors can read the pages, follow links, use text disclosures and download the résumé before hydration.
 - I used the white theme throughout. The ink, secondary text and links have contrast ratios of 17.17 to 1, 7.71 to 1 and 8.73 to 1 on white. Fontsource supplies one locally bundled Instrument Sans variable font.
@@ -44,7 +44,7 @@ Open [Home](http://127.0.0.1:4173/) and [Résumé](http://127.0.0.1:4173/resume)
 | Tape navigation, original SVG cat and motion | `src/interactions.css`, `src/components/PixelCat.jsx`, `public/tape-cursor.svg` |
 | Interactive terminal and product decisions game | `src/components/Terminal.jsx`, `src/components/DecisionsGame.jsx`, `src/components/rounds.js`, `src/terminal.css` |
 | Eight original concept illustrations | `public/artwork`, [prompt set](docs/PROJECT-ARTWORK.md) |
-| Opt-in sound and lazy synthesis | `src/components/Sound.jsx`, `src/components/tick.js` |
+| Sound preference and lazy synthesis | `src/components/Sound.jsx`, `src/components/tick.js` |
 | Product previews and gallery | `src/components/Preview.jsx`, `src/components/home/Life.jsx` |
 | Responsive layout, colour, view timelines and reduced motion | `src/styles.css` |
 | Routes, metadata and HTML generation | `src/routes.js`, `src/App.jsx`, `src/entry-server.jsx`, `vite.config.js` |
@@ -64,7 +64,7 @@ Replace the source PDF in place. The browser saves it as `Shivam_Pandiya_Product
 - The photo with two puppies leads the album and sits at the front of the collage. All eleven photos surround a central heading on desktop. The layout switches to two shorter arcs when the section is narrower than 680px. Keep the order in `src/data/life.js` aligned with the positions and crops in `src/life.css`. The 192px previews in `public/life/small` serve phones up to 540px wide.
 - Click a photo to open its original. Motion Mini expands the selected photo from its thumbnail. The viewer keeps the five activity notes. Swipe or use arrow keys to move through the album. Escape restores focus. Without JavaScript each photo links directly to its original.
 - Reduced motion turns off scroll effects, animated layout changes and route animations. Nothing intercepts wheel, touch or keyboard scrolling.
-- Sound starts off. The speaker background stays transparent on hover and when enabled. The icon switches between a cross and sound waves. The control saves the preference locally. After a gesture the browser can load a tiny Web Audio module that makes a 60ms link hover sound. No third-party audio or tracking request runs.
+- Sound starts on unless the visitor previously muted it. The speaker stays transparent and saves the visitor’s choice under `portfolio-sound`. Each page waits for a pointer press or key press before loading the Web Audio module. Hovering over a link after that gesture plays a 60ms tick.
 - CSS and browser APIs cover scrolling and page animation. I left out GSAP, Three.js and Lottie. The approved layout has no 3D wheel, WebGL drop or animated illustration.
 
 ## Editorial record

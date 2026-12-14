@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 const key = 'portfolio-sound'
 export default function Sound() {
-  const [on, setOn] = useState(false)
+  const [on, setOn] = useState(true)
   const sound = useRef()
   const enable = useCallback(async () => {
     sound.current ??= await import('./tick')
@@ -10,7 +10,7 @@ export default function Sound() {
   }, [])
 
   useEffect(() => {
-    try { setOn(localStorage.getItem(key) === 'on') } catch { /* Storage is optional. */ }
+    try { setOn(localStorage.getItem(key) !== 'off') } catch { /* Storage is optional. */ }
   }, [])
 
   useEffect(() => {
