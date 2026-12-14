@@ -30,7 +30,7 @@ export async function render(html, path) {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={site + path} />
     <meta property="og:image" content={site + '/portfolio.png'} />
-    <meta property="og:image:alt" content="Shivam Pandiya, Product Manager. Selected work on Instanodes and Blockmaze." />
+    <meta property="og:image:alt" content="Shivam Pandiya, Product Manager. Selected work on Instanodes and Vuelo." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

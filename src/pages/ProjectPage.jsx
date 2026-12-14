@@ -13,7 +13,8 @@ export default function ProjectPage({ project, next }) {
             <figcaption>{project.caption}</figcaption>
           </figure>
           <div className="links">
-            <a href={project.url}>{project.listing ? 'View on GitHub' : 'Open ' + project.name}</a>
+            {project.url ? <a href={project.url}>{project.listing ? 'View on GitHub' : 'Open ' + project.name}</a>
+              : <Link to={"/resume#" + project.slug} viewTransition>View on my résumé</Link>}
             {project.listing && <a href={project.listing}>View on skills.sh</a>}
           </div>
         </div>

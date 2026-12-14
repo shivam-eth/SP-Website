@@ -66,3 +66,25 @@ for (const { area, example } of skills) {
   assert.ok(project && resume.includes('href="/resume#' + project.slug + '"'), area)
 }
 console.log('Verified dates, skill examples and both image sizes for all ' + projects.length + ' projects.')
+
+assert.ok(pages.has('/work/tomi') && pages.get('/').includes('/work/vuelo'))
+assert.ok(collage.indexOf('puppy-holding') < collage.indexOf('marathon-tuffman'))
+assert.ok(resume.includes('id="summary"') && resume.includes('exceeded $250K in one quarter'))
+assert.doesNotMatch(resume, /recurring revenue/i)
+assert.equal(new Set(projects.map(item => item.slug)).size, projects.length)
+
+const { firstRound, advance, questions } = await import('../src/components/rounds.js')
+for (const agree of [true, false]) {
+  let round = firstRound
+  for (const [index, question] of questions.entries()) {
+    assert.equal(round.index, index)
+    assert.equal(advance(round, 'next'), undefined)
+    const choice = agree ? question.answer : 1 - question.answer
+    round = advance(round, String(choice + 1))
+    assert.equal(round.score, agree ? index + 1 : 0)
+    assert.equal(advance(round, '1'), undefined)
+    round = advance(round, 'next')
+  }
+  assert.equal(round, undefined)
+}
+console.log('Verified decision scoring and boundaries.')

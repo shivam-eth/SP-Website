@@ -83,7 +83,7 @@ a:hover,.text-link:hover,summary:hover { color: var(--ink); text-underline-offse
 .decisions details { --label: 27% }
 .decisions summary,.job summary { position: relative; padding: 14px 40px 14px 0 }
 .decisions summary { display: grid; grid-template-columns: var(--label) 1fr; color: var(--secondary) }
-.decisions summary strong { font-weight: 540; font-size: 1.07rem }
+.decisions summary strong { padding-right: 16px; font-weight: 540; font-size: 1.07rem }
 .decisions summary::before,.decisions summary::after,.job summary::before,.job summary::after {
   content: ""; position: absolute; width: 12px; height: 1.5px; right: 7px; top: 25px; background: var(--blue); transition: transform .24s var(--ease)
 }

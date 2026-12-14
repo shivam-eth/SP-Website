@@ -1,73 +1,94 @@
 html:has(.terminal[open]) { overflow: hidden }
 .terminal {
-  padding: 0; width: min(810px, 94vw); height: min(600px, var(--visible-height, 100dvh) - 34px); max-width: none; max-height: none;
+  --ink: #f2f7fc; --secondary: #c2cfe0; --blue: #98d1ff; --mint: #8deacb; --line: #364555;
+  --gutter: clamp(12px, 3vw, 26px);
+  color-scheme: dark; padding: 0; width: min(760px, 94vw);
+  height: min(575px, var(--visible-height, 100dvh) - 24px); max-width: none; max-height: none;
   position: fixed; inset: var(--visible-top, 0px) 0 auto; margin: 0 auto;
-  margin-top: max(17px, (var(--visible-height, 100dvh) - 600px)/2);
-  border: 1px solid #bfcad6; border-radius: 7px; color: var(--ink); background: #fafbfc;
-  box-shadow: 0 18px 72px #0a162938; font: 400 .91rem/1.57 var(--mono);
+  margin-top: max(12px, (var(--visible-height, 100dvh) - 575px)/2);
+  border: 1px solid #344154; border-radius: 14px; color: var(--ink); background: #111a25;
+  box-shadow: 0 18px 76px #0a16294d; font: 400 .91rem/1.54 var(--mono);
 }
 .terminal[open] { animation: clarify .2s ease-out }
-.terminal::backdrop { background: rgb(19 27 41 / 54%) }
-.terminal-body { height: 100%; display: grid; grid-template-rows: auto auto minmax(0,1fr) auto auto }
-.terminal-title,.terminal-status,.terminal form,.terminal form label { display: flex; align-items: center; justify-content: space-between }
-.terminal-title { padding: 5px 9px 5px 20px; border-bottom: 1px solid var(--rule); background: white }
-.terminal h2 { font: 600 1.1rem/1.4 "Instrument Sans", sans-serif; letter-spacing: -.025em }
-.terminal-title button,.terminal form button { width: 40px; height: 40px; flex: none; font-size: 1.5rem; line-height: 1 }
-.terminal-title button:hover,.terminal form button:hover { color: var(--blue); background: #e6f2fc }
-.terminal-status { padding: 7px 20px; font-size: .825rem; color: var(--secondary); border-bottom: 1px solid var(--rule) }
+.terminal::backdrop { background: rgb(14 25 39 / 48%) }
+.terminal ::selection { color: #111a25; background: var(--mint) }
+.terminal-body { height: 100%; display: grid; grid-template-rows: auto minmax(0,1fr) auto auto auto; grid-template-columns: minmax(0,1fr) }
+.terminal-title,.terminal-title h2,.terminal form,.terminal form label,.keys,.keys label { display: flex; align-items: center; gap: 10px }
+.terminal-title { padding: 6px 10px 6px var(--gutter); border-bottom: 1px solid var(--line); background: #192431 }
+.terminal-title h2 { font: 600 1.09rem/1.4 "Instrument Sans",sans-serif; letter-spacing: -.02em }
+.terminal-title h2 span { font: 600 1rem var(--mono); color: var(--mint) }
+.hostname,.hint,.keys { color: var(--secondary); font-size: .79rem }
+.terminal-title button,.terminal form button { min-width: 40px; height: 40px; flex: none; font-size: 1.45rem; line-height: 1; border-radius: 6px }
+.terminal-title .clear { margin-left: auto; color: var(--secondary); font-size: .82rem; padding-inline: 8px }
+.terminal-title button:hover,.terminal form button:hover { background: var(--line); color: white }
 .terminal-log {
-  position: relative; overflow: auto; overscroll-behavior: contain; padding: 0 20px 14px;
-  background: radial-gradient(#e4eaf0 .85px, transparent .95px) 0 0/15px 15px, white;
-  scrollbar-width: thin; overflow-wrap: anywhere
+  position: relative; overflow: auto; overscroll-behavior: contain; padding: 0 var(--gutter) 12px;
+  scrollbar-width: thin; overflow-wrap: anywhere;
 }
-.terminal :focus-visible { outline-offset: 1px }
+.terminal :focus-visible { outline: 2px solid #ffdf8c; outline-offset: 2px }
 .terminal-log:focus-visible { outline-offset: -3px }
-.entry { padding: 15px 0 5px }
-.entry > * + * { margin-top: 5px }
+.entry { padding: 19px 0 6px }
+.entry:not([hidden]) + .entry { margin-top: 14px; border-top: 1px dashed var(--line) }
+.entry > * + *,.welcome > p { margin-top: 6px }
 .entry strong { font-weight: bold }
-.entry strong.who { font-size: 1.35rem }
-.entry button,.terminal a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; min-height: 26px }
-.entry button:hover,.terminal a:hover { background: #d7ebfe }
-.terminal-links,.profile { display: flex; gap: 4px 22px; flex-wrap: wrap }
-.profile pre { margin: 0; color: var(--blue); font: inherit }
-.project-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 15px; justify-items: start }
-.command-guide > div { display: grid; grid-template-columns: 12rem auto; gap: 10px }
-.command-guide div + div { margin-top: 4px }
+.entry .who { font: 600 1.54rem "Instrument Sans",sans-serif; letter-spacing: -.03em }
+.entry button,.terminal a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; min-height: 27px }
+.entry button:hover,.terminal a:hover { color: white }
+.terminal-links,.profile,.project-list { display: flex; gap: 6px 22px; flex-wrap: wrap }
+.profile pre,.entry pre { margin: 0; color: var(--mint); font: inherit; white-space: pre-wrap }
+.command-guide > div { display: grid; grid-template-columns: 11rem auto; gap: 12px }
+.command-guide div + div { margin-top: 5px }
 .command-guide :is(dt,dd) { font: inherit; margin: 0 }
-.prompt { color: var(--blue); white-space: nowrap; font-weight: 600 }
-.prompt span { color: #626b78; font-weight: 400 }
-.query { margin-bottom: 8px; animation: enter-command .22s steps(12) }
-@keyframes enter-command { from { clip-path: inset(0 95% 0 0) } to { clip-path: inset(0) } }
-.terminal form { border-top: 1px solid var(--rule); padding: 8px 10px 0 20px }
-.terminal form label { gap: 10px; flex: 1; min-width: 0 }
-.terminal form input { background: transparent; color: var(--ink); padding: 8px 2px; width: 100%; min-width: 0; font: 1rem var(--mono); border: none; border-bottom: 2px solid #b8c4cf }
-.terminal form input::placeholder { color: #525c68 }
-.terminal form input:focus { outline: none; border-bottom-color: var(--blue); background: #edf5fd }
-.quick { font-size: .81rem; padding: 9px 20px 14px }
-.quick > div:first-of-type { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin: 6px 0 9px }
-.quick button { padding: 6px 8px; border: 1px solid #bfcad6; border-radius: 4px; font-size: .84rem; color: #153b60; background: white }
-.quick button:is(:hover,:focus-visible) { background: #d8ebff; border-color: var(--blue) }
-.keys { display: flex; align-items: center; gap: 19px; color: var(--secondary); margin-top: 12px }
-.keys label { display: flex; align-items: center; gap: 6px; margin-left: auto; cursor: pointer }
-.keys input { accent-color: var(--blue); width: 15px; height: 15px }
-.keys kbd { padding: 1px 4px; border: 1px solid #c5d1de; border-radius: 3px; color: var(--ink); background: white }
-.terminal.short :is(.terminal-status,.quick) { display: none }
-.terminal.short .terminal-body { grid-template-rows: auto minmax(0,1fr) auto }
-@media (max-width: 650px) {
-  .terminal { height: min(695px, var(--visible-height, 100dvh) - 24px); margin-top: max(12px, (var(--visible-height, 100dvh) - 695px)/2); font-size: .83rem }
-  .terminal-log,.quick,.terminal-status { padding-inline: 12px }
-  .terminal-title,.terminal form { padding-left: 12px }
-  .terminal-status,.keys > span { display: none }
-  .keys { margin-top: 6px }
-  .terminal-body { grid-template-rows: auto minmax(0,1fr) auto auto }
-  .terminal form label .prompt { font-size: 0 }
-  .terminal form label .prompt span { font-size: 1rem }
-  .quick button { font-size: .78rem; padding: 6px }
-  .quick > div:first-of-type { display: flex; flex-wrap: wrap; margin-bottom: 0 }
+.prompt { color: var(--mint); white-space: nowrap; font-weight: 600 }
+.query { display: flex; gap: 12px; margin-bottom: 10px; color: var(--secondary) }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px var(--gutter) 14px }
+.quick button {
+  padding: 7px 9px; border: 1px solid #47596e; border-radius: 6px; font-size: .815rem; color: #e4edf7; background: #1b2735;
+  overflow-wrap: anywhere;
+}
+.quick .play-key { color: #ffdf8c }
+.quick button:is(:hover,:focus-visible) { background: var(--line); border-color: var(--blue) }
+.terminal form { margin-inline: var(--gutter); border: 1px solid #70859d; padding: 4px 6px 4px 14px; background: #0a121c; border-radius: 8px }
+.terminal form:focus-within { border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint) }
+.terminal form label { flex: 1; min-width: 0 }
+.terminal form input:focus-visible { outline: none }
+.terminal form input { background: transparent; color: var(--ink); padding: 6px 0; width: 100%; min-width: 0; font: 1rem var(--mono); border: none; outline: none; caret-color: var(--mint) }
+.terminal form input::placeholder { color: #a8b6c7 }
+.terminal form button { background: #263748; color: var(--mint) }
+.keys { gap: 18px; padding: 13px var(--gutter) 17px }
+.keys label { gap: 6px; margin-left: auto; cursor: pointer; min-height: 26px }
+.keys input { accent-color: var(--mint); width: 16px; height: 16px; margin: 0 }
+.keys kbd,.round-choices kbd { padding: 1px 5px; border: 1px solid #526276; border-radius: 4px; color: var(--ink); background: #233141; font-family: inherit }
+.entry .play-start,.play-round button {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-align: left;
+  background: #1b2939; color: var(--ink); border: 1px solid #48617c; border-radius: 9px; text-decoration: none;
+}
+.entry .play-start { width: 100%; margin-top: 24px; gap: 20px; padding-block: 18px }
+.play-start span:first-child { color: #ffdf8c; white-space: nowrap; font-size: 1.22rem }
+.play-start span:last-child { margin-left: auto; font-size: 1.4rem; color: var(--mint) }
+.play-start strong,.play-round > strong { display: block; font: 580 1.12rem/1.4 "Instrument Sans",sans-serif; letter-spacing: -.01em }
+.play-start small { color: var(--secondary); font-size: .82rem; display: block; margin-top: 3px }
+.entry .play-start:hover,.play-round button:enabled:hover { border-color: var(--mint); background: #203748 }
+.round-progress,.round-progress span { display: flex; align-items: center; gap: 5px }
+.round-progress { gap: 12px; color: var(--mint); font-size: .84rem; margin-bottom: 10px }
+.round-progress i { height: 5px; width: 24px; background: #506379; border-radius: 3px }
+.round-progress .lit { background: var(--mint) }
+.play-round > * + * { margin-top: 10px }
+.round-choices { display: grid; gap: 8px }
+.play-round button:disabled { cursor: default }
+.play-round .choice { color: #ffdf8c }
+.play-round .score { color: var(--mint) }
+@media (max-width: 670px) {
+  .terminal { font-size: .835rem }
+  .hostname,.keys > span { display: none }
+  .quick { gap: 5px; padding-block: 8px 12px }
+  .quick button { padding: 7px; font-size: .78rem }
+  .keys { padding-block: 8px }
+  .entry { padding-top: 13px }
+  .entry .play-start { padding: 13px; margin-top: 15px; gap: 8px }
+  .play-start span:first-child { display: none }
   .command-guide > div { grid-template-columns: 1fr; gap: 0 }
-  .project-list { grid-template-columns: 1fr }
+  .round-choices button { padding: 9px; gap: 8px }
 }
-@media (max-height: 500px) {
-  .terminal-status,.quick { display: none }
-  .terminal-body { grid-template-rows: auto minmax(0,1fr) auto }
-}
+.terminal.short .quick,.terminal.short .keys { display: none }
+.terminal.short .terminal-body { grid-template-rows: auto minmax(0,1fr) auto; padding-bottom: 8px }

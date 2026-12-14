@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { contact, intro, work, decisions } from '../data/story'
+import { contact, intro, openings, work, decisions } from '../data/story'
 import { WorkCard } from '../components/Preview'
 import PixelCat from '../components/PixelCat'
 import Life from '../components/home/Life'
@@ -10,7 +10,7 @@ export default function HomePage() {
       <div className="intro">
         <p>{intro}</p>
         <div className="availability">
-          <p>I’m open to Product Manager roles.</p>
+          <p>{openings}</p>
           <div className="links">
             <Link className="small-resume" to="/resume" viewTransition>Résumé</Link>
             <a href={'mailto:' + contact.email}>Email me</a>

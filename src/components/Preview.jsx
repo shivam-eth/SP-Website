@@ -24,7 +24,8 @@ export function WorkCard({ project, index }) {
         <Preview project={project} eager={index < 2} />
         <h3>{project.name}</h3>
       </Link>
-      <a href={project.url} className="source" aria-label={project.source + ' for ' + project.name}>{project.source}</a>
+      {project.url ? <a href={project.url} className="source" aria-label={project.source + ' for ' + project.name}>{project.source}</a>
+        : <Link to={'/work/' + project.slug} className="source" aria-label={"Read the case for " + project.name} viewTransition>Read the case</Link>}
       <p>{project.summary}</p>
     </article>
   )

@@ -14,7 +14,8 @@ header.compact { box-shadow: 0 1px var(--rule) }
 }
 .utilities svg { transition: transform .2s var(--ease) }
 .terminal-trigger span { font-size: .7rem; line-height: 1; font-weight: 570; letter-spacing: -.01em }
-.utilities .sound[aria-pressed="true"],.utilities button:is(:hover,:focus-visible) { color: var(--blue); background-color: #edf6ff }
+.utilities .sound[aria-pressed="true"],.utilities button:is(:hover,:focus-visible) { color: var(--blue) }
+.terminal-trigger:is(:hover,:focus-visible) { background-color: #edf6ff }
 .utilities button:active svg { transform: scale(.9) }
 .terminal-trigger:is(:hover,:focus-visible) path:last-child { animation: cursor-flash .8s steps(2) 2 }
 @keyframes cursor-flash { 50% { opacity: 0 } }

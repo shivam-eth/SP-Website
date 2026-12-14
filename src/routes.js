@@ -3,7 +3,7 @@ import Layout from './App'
 import HomePage from './pages/HomePage'
 import ResumePage from './pages/ResumePage'
 import ProjectPage from './pages/ProjectPage'
-import { work } from './data/story'
+import { cases } from './data/story'
 
 export default [{
   path: '/',
@@ -11,9 +11,9 @@ export default [{
   children: [
     { index: true, Component: HomePage },
     { path: 'resume', Component: ResumePage },
-    ...work.map((item, index) => ({
+    ...cases.map((item, index) => ({
       path: 'work/' + item.slug,
-      Component: () => createElement(ProjectPage, { project: item, next: work[(index + 1) % work.length] }),
+      Component: () => createElement(ProjectPage, { project: item, next: cases[(index + 1) % cases.length] }),
     })),
   ],
 }]

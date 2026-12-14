@@ -41,10 +41,10 @@ export default function Life() {
     <section id="life" aria-labelledby="life-title" tabIndex={-1}>
       <div className="life-stage">
         <div className="life-copy">
-          <h2 id="life-title">What keeps<br /> me moving.</h2>
-          <p>The parts of the week that don’t sit on a Linear board. They shape how I think about
-            pacing, coordination, and what’s actually worth pushing through. Long rides, long trails,
-            long runs.</p>
+          <h2 id="life-title">Outside work</h2>
+          <p>I cycle at least 100 km a month, play football on Sundays and read most evenings.
+            I’ve finished 10+ marathons and climbed 15+ peaks, mostly in Himachal.
+            Long races taught me how to pace myself on long projects.</p>
           <button type="button" className="album-link" onClick={() => show(0)} aria-haspopup="dialog">
             View all {photos.length} photos
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"

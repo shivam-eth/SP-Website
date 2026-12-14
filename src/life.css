@@ -32,8 +32,8 @@
   transition: transform .4s var(--ease), opacity .3s, filter .3s, box-shadow .4s;
 }
 /* Front row, sides and back row, in the same order as the album. */
-.print:nth-child(1) { --x: 50%; --y: 84%; --w: 22%; --h: 29%; --crop: 50% 68% }
-.print:nth-child(2) { --x: 13%; --y: 65%; --w: 17.5%; --h: 27%; --depth: 2 }
+.print:nth-child(1) { --x: 50%; --y: 84%; --w: 19%; --h: 32%; --crop: 50% 43% }
+.print:nth-child(2) { --x: 13%; --y: 65%; --w: 17.5%; --h: 27%; --depth: 2; --crop: 50% 66% }
 .print:nth-child(3) { --x: 29%; --y: 78%; --w: 17.5%; --h: 40%; --crop: 50% 18% }
 .print:nth-child(4) { --x: 71%; --y: 78%; --w: 17.5%; --h: 35%; --crop: 50% 34% }
 .print:nth-child(5) { --x: 87%; --y: 64%; --w: 17.5%; --h: 28%; --crop: 50% 88%; --depth: 2 }
@@ -42,7 +42,7 @@
 .print:nth-child(8) { --x: 76%; --y: 16%; --w: 15%; --h: 21%; --crop: 50% 60% }
 .print:nth-child(9) { --x: 58%; --y: 13%; --w: 12%; --h: 18% }
 .print:nth-child(10) { --x: 24%; --y: 17%; --w: 15%; --h: 21%; --crop: 50% 64% }
-.print:nth-child(11) { --x: 42%; --y: 13%; --w: 13%; --h: 23% }
+.print:nth-child(11) { --x: 42%; --y: 13%; --w: 13%; --h: 23%; --crop: 50% 61% }
 .print:nth-child(n+6) { --depth: 1; --opacity: .82 }
 .print:nth-child(n+8) { --depth: 0; --opacity: .52; --soft: 1px }
 .print:is(:nth-child(9),:nth-child(11)) { --opacity: .28; --soft: 1.3px }

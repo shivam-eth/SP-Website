@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Preview } from '../components/Preview'
-import { certifications, education, experiences, projects, skills, summary } from '../data/resumeData'
+import { certifications, education, experiences, projects, skills, summary, profile } from '../data/resumeData'
 import pdf from '../assets/Shivam_Pandiya_Resume.pdf'
 
 function Job({ job }) {
@@ -15,8 +15,8 @@ function Job({ job }) {
           </div>
         ))}
       </div>
-      {job.achievements.length === 1 ? <p>{job.achievements[0]}</p> :
-        <ul>{job.achievements.map(line => <li key={line}>{line}</li>)}</ul>}
+      {job.context && <p>{job.context}</p>}
+      <ul>{job.achievements.map(line => <li key={line}>{line}</li>)}</ul>
       {job.more && (
         <details>
           <summary>More at {job.company}</summary>
@@ -77,6 +77,10 @@ export default function ResumePage() {
         <p>{summary}</p>
         <a href={pdf} download="Shivam_Pandiya_Product_Manager_Resume.pdf">Download PDF</a>
       </div>
+      <section className="split" id="summary">
+        <h2>Summary</h2>
+        <p>{profile}</p>
+      </section>
       <section className="split" id="experience" tabIndex={-1}>
         <h2>Experience</h2>
         <div>{experiences.map(job => <Job key={job.company} job={job} />)}</div>

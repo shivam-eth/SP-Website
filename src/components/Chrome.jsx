@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { contact } from '../data/story'
+import { contact, availability } from '../data/story'
 import Sound from './Sound'
 import SocialLinks from './SocialLinks'
 
@@ -126,7 +126,7 @@ export function Contact() {
   return (
     <footer id="contact" className="wrap" tabIndex={-1} aria-labelledby="contact-title">
       <h2 id="contact-title">Get in touch</h2>
-      <p>I’m open to Product Manager roles. I can start with 30 days’ notice.</p>
+      <p>{availability}</p>
       <div className="contact-row">
         <div className="links">
           <a href={'mailto:' + contact.email} id="email">{contact.email}</a>
