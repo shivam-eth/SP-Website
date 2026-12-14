@@ -6,7 +6,7 @@ Updated 14 December 2026. The approved design and reference study live in [the p
 
 - I built this on local branch `redesign/v3` from `redesign/2026` at `4144298f`. I left the remote, deployment, earlier PR and `main` alone.
 - Use Node 22.16 and pnpm 10.4.1. I removed a stale npm lockfile for a different dependency tree. The current lockfile is `pnpm-lock.yaml`.
-- Vite 6 builds six static pages using React 19 and React Router 7. JavaScript hydrates the HTML. Visitors can read the pages, follow links, use text disclosures and download the résumé before hydration.
+- Vite 6 builds seven static pages using React 19 and React Router 7. JavaScript hydrates the HTML. Visitors can read the pages, follow links, use text disclosures and download the résumé before hydration.
 - I used the white theme throughout. The ink, secondary text and links have contrast ratios of 17.17 to 1, 7.71 to 1 and 8.73 to 1 on white. Fontsource supplies one locally bundled Instrument Sans variable font.
 
 ## Local commands
@@ -42,8 +42,8 @@ Open [Home](http://127.0.0.1:4173/) and [Résumé](http://127.0.0.1:4173/resume)
 | Social profiles, including Telegram @DefiTanjiro in the footer and terminal | `src/components/SocialLinks.jsx`, `src/data/story.js` |
 | Two-tone S favicon, Windows fallback and home screen icon | `public/favicon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png` |
 | Tape navigation, original SVG cat and motion | `src/interactions.css`, `src/components/PixelCat.jsx`, `public/tape-cursor.svg` |
-| Interactive terminal | `src/components/Terminal.jsx`, `src/terminal.css` |
-| Seven original concept illustrations | `public/artwork`, [prompt set](docs/PROJECT-ARTWORK.md) |
+| Interactive terminal and product decisions game | `src/components/Terminal.jsx`, `src/components/DecisionsGame.jsx`, `src/components/rounds.js`, `src/terminal.css` |
+| Eight original concept illustrations | `public/artwork`, [prompt set](docs/PROJECT-ARTWORK.md) |
 | Opt-in sound and lazy synthesis | `src/components/Sound.jsx`, `src/components/tick.js` |
 | Product previews and gallery | `src/components/Preview.jsx`, `src/components/home/Life.jsx` |
 | Responsive layout, colour, view timelines and reduced motion | `src/styles.css` |
@@ -57,13 +57,14 @@ Replace the source PDF in place. The browser saves it as `Shivam_Pandiya_Product
 
 - The four coloured navigation labels have fixed hit areas. They stay visible on a second row on phones. The pixel cat sits on the edge of Selected work. It reacts to hover, focus, click or tap. Reduced motion switches to a still expression.
 - Both header icons use 24px frames and the same stroke. Choose the labelled Terminal control at the far right or press / for local portfolio commands. Try help, projects vuelo, skills, ls, cat, resume or neofetch. Tab completes a unique prefix. Arrow keys recall commands and Escape closes the dialog. Visitors can turn off the slash shortcut in the terminal. The terminal never sends queries to a shell, an API or storage. Only the shortcut preference persists.
-- The résumé pairs each role with its dates. Skills link to examples via project slugs. Five public previews use public/work-images. The seven illustrations use public/artwork. Each one has 480px and 880px versions and an alt description identifying it as an illustration.
+- Type `play` or choose “Would you ship it?” to compare decisions on Vuelo, Instanodes and a trading competition. Use 1 or 2 and Enter, then `next`, or tap an answer. The score counts matches with Shivam’s choices. Restart clears the score. Opening the terminal loads the game code on demand.
+- The résumé pairs each role with its dates. Skills link to examples via project slugs. Five public previews use public/work-images. The eight illustrations use public/artwork. Each one has 480px and 880px versions and an alt description identifying it as an illustration.
 
 - React Router uses browser view transitions to carry a project thumbnail into its case and to move between Home and Résumé. Native CSS scroll timelines adjust the work previews and move the Life photos into position. Browsers without those features get static artwork and ordinary links.
-- All eleven photos surround a central heading on desktop. The layout switches to two shorter arcs when the section is narrower than 680px. Keep the order in `src/data/life.js` aligned with the positions and crops in `src/life.css`. The 192px previews in `public/life/small` serve phones up to 540px wide.
+- The photo with two puppies leads the album and sits at the front of the collage. All eleven photos surround a central heading on desktop. The layout switches to two shorter arcs when the section is narrower than 680px. Keep the order in `src/data/life.js` aligned with the positions and crops in `src/life.css`. The 192px previews in `public/life/small` serve phones up to 540px wide.
 - Click a photo to open its original. Motion Mini expands the selected photo from its thumbnail. The viewer keeps the five activity notes. Swipe or use arrow keys to move through the album. Escape restores focus. Without JavaScript each photo links directly to its original.
 - Reduced motion turns off scroll effects, animated layout changes and route animations. Nothing intercepts wheel, touch or keyboard scrolling.
-- Sound starts off. The speaker icon switches between a cross and sound waves. The control saves the preference locally. After a gesture the browser can load a tiny Web Audio module that makes a 60ms link hover sound. No third-party audio or tracking request runs.
+- Sound starts off. The speaker background stays transparent on hover and when enabled. The icon switches between a cross and sound waves. The control saves the preference locally. After a gesture the browser can load a tiny Web Audio module that makes a 60ms link hover sound. No third-party audio or tracking request runs.
 - CSS and browser APIs cover scrolling and page animation. I left out GSAP, Three.js and Lottie. The approved layout has no 3D wheel, WebGL drop or animated illustration.
 
 ## Editorial record
@@ -71,8 +72,12 @@ Replace the source PDF in place. The browser saves it as `Shivam_Pandiya_Product
 - Use Product Manager for the public title, metadata and structured data. Show Product Owner at Antier from June 2021 to 2024 and Senior Product Owner from 2024 onward. Instanodes begins in 2024. AgenticRPC is in development with no year.
 - Revenue exceeded $250K in one quarter across all Instanodes modules and tiers. Do not report it as recurring or assign it to two premium services.
 - Keep the 5ireChain launch activity qualifiers. Count research across 350+ deliverables. Use “worked alongside” for 12 product managers and owners and 80+ engineers. Keep the UAE Government entity anonymous.
-- Include the confirmed voice prototype, clinical fine-tuning, exchange and payment work, engineering, delivery and early career figures. Keep the MBA in progress. Keep the personal-life wording verbatim and retain all original images.
-- Leave out the unconfirmed analytics purchase and any explanation of why the Blockmaze engagement grew. The two-week consultation, $120K and $500K amounts stand on their own.
+- Include the confirmed voice prototype, clinical fine-tuning, exchange and payment work, engineering, delivery and early career figures. Keep the MBA in progress. Keep the activity numbers in Outside work and retain all eleven original images.
+- I applied the 14 December copy audit and the owner’s clarifications. Keep Product Manager as the only role in the headline and availability line. The résumé shows the actual Antier titles. Use “six years” throughout.
+- The home page features Instanodes, Vuelo, Blockmaze and AI Slop Detector. The résumé keeps Tomi and its case at /work/tomi. Use the cases list for routing and the shorter work list for Selected work. The résumé now has a summary, four visible Antier bullets, nine under More, 13 projects and five skills groups.
+- The owner confirmed US healthcare clients and HIPAA safeguards for Vuelo. Avoid claims of certification. Amazon Bedrock is a platform. Describe the evaluation as five options, or use the names.
+- The owner confirmed Homeland Group’s property app and a Canadian builder’s resident app, the exchange benchmarks and cost comparison, tokenisation for institutions in India, Qubetics wallet restrictions, Tomi API documentation and the Vine Naming Service.
+- The Blockmaze consultation lasted two weeks. The engagement grew from $120K to $500K as the client added apps and a mainnet launch. The owner approved this explanation on 14 December. Leave out the unconfirmed analytics purchase.
 - Only use approved facts. Ask about contradictions. Keep the availability line free of locations. Keep the opening readable without brand knowledge. Use short, first-person, active sentences. Give evidence within two sentences of each claim. Avoid em dashes, semicolons, artificial contrasts and comparisons to others.
 - Banned terms include delve, embark, realm, game-changer, unlock, revolutionize, disruptive, utilize, dive deep, tapestry, illuminate, unveil, pivotal, intricate, harness, exciting, groundbreaking, cutting-edge, remarkable, landscape, testament, moreover, furthermore, seamless, leverage as a verb, passionate about, journey as a metaphor, robust and holistic.
 - Keep the opening left aligned. Avoid badges, decorative graphics, recurring three-card layouts, all-caps section labels and blanket scroll reveals. Do not add unverified client logos, metrics or testimonials.
@@ -80,13 +85,15 @@ Replace the source PDF in place. The browser saves it as `Shivam_Pandiya_Product
 
 ## Verification on 14 December 2026
 
-I ran Lighthouse 12.8.2 against the local production preview in headless Chrome 158. I used the default mobile simulation and desktop preset with fresh browser profiles. These measurements apply to the local build. These scores cover the version with eleven photos on the home page. The mobile résumé row uses the median of three runs at 81, 97 and 96. The first run had 540ms of blocking time. I served the production build from local temporary storage on port 4174 for this run. The browser checks used the same build on 4173. macOS marked files in the Documents checkout as dataless during testing. The first desktop résumé scores varied between 79, 100 and 56. In that last run the HTML alone took 2.89 seconds to arrive. The earlier reports are in the previous-preview directory of the verification archive. If files are offloaded, keep the build on disk before running audits.
+I ran lint, the Vite production build and scripts/check-pages.mjs. I used a local copy of the checkout and its installed dependencies for the build because macOS offloads files from Documents. I checked the rendered routes, images, internal links, case pages, PDF bytes, decision scoring and limits. Both local previews use the same output. For this session the copy on port 4174 stays on local storage.
+
+I measured the production home page and résumé with Lighthouse 12.8.2 in headless Chrome 158 on loopback port 4174. I used the default mobile simulation and the desktop preset. These numbers cover the local build.
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
 |---|---:|---:|---:|---:|---:|---:|
-| Home, mobile | 98 | 100 | 100 | 100 | 2.2s | 0 |
+| Home, mobile | 97 | 100 | 100 | 100 | 2.5s | 0 |
 | Home, desktop | 100 | 100 | 100 | 100 | 0.6s | 0 |
-| Résumé, mobile | 96 | 100 | 100 | 100 | 2.7s | 0 |
-| Résumé, desktop | 100 | 100 | 100 | 100 | 0.4s | 0 |
+| Résumé, mobile | 98 | 100 | 100 | 100 | 2.4s | 0 |
+| Résumé, desktop | 100 | 100 | 100 | 100 | 0.5s | 0 |
 
-Chrome passed all six routes at widths of 320, 375, 768, 1024, 1440 and 1920px. No page overflowed horizontally. I checked headings, alt text, keyboard focus, case links, anchor navigation, next and back, direct visits with JavaScript off, the PDF bytes and file name, each photo link, touch and keyboard navigation, sound opt-in and persistence, and reduced motion. Axe reported no violations at 320 and 1440 on all routes or in the terminal and album. The AI Slop Detector source scan returned zero candidates. Repeat these checks after changing content or layout.
+Chrome passed all seven routes at 320, 375, 768, 1024, 1440 and 1920px. No page overflowed horizontally. I checked headings, alt text, focus, page transitions, anchors, direct visits with JavaScript off, the PDF and file name, all photo links, keyboard and touch input, sound opt-in and persistence, the speaker background and reduced motion. Axe found no violations at 320 and 1440 on all routes, or in the album, terminal, game and contact result. The AI Slop Detector source scan found zero candidates across 24 files. Repeat these checks after changing content or layout.
