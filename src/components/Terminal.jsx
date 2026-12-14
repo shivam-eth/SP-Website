@@ -4,6 +4,7 @@ import { contact, intro } from '../data/story'
 import { education, experiences, projects, skills, summary } from '../data/resumeData'
 import { pursuits } from '../data/life'
 import pdf from '../assets/Shivam_Pandiya_Resume.pdf'
+import SocialLinks from './SocialLinks'
 import '../terminal.css'
 
 const shortcuts = ['help', 'about', 'projects', 'skills', 'experience', 'interests', 'education', 'contact', 'resume', 'neofetch']
@@ -97,7 +98,7 @@ function Result({ command, run }) {
     case 'contact':
       return <><p>I’m open to Product Manager roles.</p><div className="terminal-links">
         <a href={'mailto:' + contact.email}>{contact.email}</a>
-        <a href={contact.linkedin}>LinkedIn</a><a href={contact.github}>GitHub</a><a href={contact.x}>X</a>
+        <SocialLinks />
       </div></>
     case 'resume':
     case 'résumé':

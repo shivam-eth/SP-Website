@@ -2,9 +2,10 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { contact } from '../data/story'
 import Sound from './Sound'
+import SocialLinks from './SocialLinks'
 
 const Terminal = lazy(() => import('./Terminal'))
-const links = [['Work', '/#work'], ['Life', '/#life'], ['Résumé', '/resume'], ['Terminal', null], ['Contact', '#contact']]
+const links = [['Work', '/#work'], ['Life', '/#life'], ['Résumé', '/resume'], ['Contact', '#contact']]
 
 export function Header() {
   const { pathname, hash } = useLocation()
@@ -70,20 +71,26 @@ export function Header() {
             ) : 'Shivam Pandiya'}
           </Link>
           <nav aria-label="Main">
-            {links.map(([label, to]) => to ? (
+            {links.map(([label, to]) => (
               <Link key={to} to={to} viewTransition={!to.startsWith('#') && to.split('#')[0] !== pathname}
                 state={{ sectionLink: to.startsWith('#') || (home && to.includes('#')) }}
                 aria-current={to.endsWith(section) ? 'location' : undefined}>
                 <span>{label}</span>
               </Link>
-            ) : (
-              <button key={label} type="button" aria-haspopup="dialog" aria-keyshortcuts={shortcutEnabled ? '/' : undefined}
-                ref={trigger} title={shortcutEnabled ? 'Open terminal (/)' : 'Open terminal'} onClick={() => setTerminal(true)}>
-                <span>{label}</span>
-              </button>
             ))}
           </nav>
-          <Sound />
+          <div className="utilities">
+            <Sound />
+            <button className="terminal-trigger" type="button" aria-label="Open terminal" aria-haspopup="dialog"
+              aria-keyshortcuts={shortcutEnabled ? '/' : undefined} ref={trigger}
+              title={shortcutEnabled ? 'Open terminal (/)' : 'Open terminal'} onClick={() => setTerminal(true)}>
+              <svg viewBox="0 0 28 24" width="28" height="24" aria-hidden="true">
+                <rect x="1" y="1" width="26" height="22" rx="5" fill="currentColor" />
+                <path d="m7 8 4 4-4 4" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M14 16h6" stroke="#ffe170" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
       {terminal && <Suspense fallback={null}><Terminal shortcutEnabled={shortcutEnabled} toggleShortcut={toggleShortcut} onClose={() => setTerminal(false)} /></Suspense>}
@@ -124,9 +131,7 @@ export function Contact() {
           <CopyEmail />
         </div>
         <div className="links social">
-          <a href={contact.linkedin}>LinkedIn</a>
-          <a href={contact.github}>GitHub</a>
-          <a href={contact.x} aria-label="X profile">X</a>
+          <SocialLinks />
           <Link to="#root" state={{ sectionLink: true }}>Back to top</Link>
         </div>
       </div>

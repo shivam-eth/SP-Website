@@ -18,7 +18,7 @@ export async function render(html, path) {
     worksFor: { '@type': 'Organization', name: 'Antier Solutions' },
     url: site + '/',
     email: 'mailto:' + contact.email,
-    sameAs: [contact.linkedin, contact.github, contact.x],
+    sameAs: [contact.linkedin, contact.github, contact.x, contact.telegram],
     knowsAbout: ['Product management', 'Fintech', 'Payments', 'Generative AI', 'LLM evaluation', 'Web3 infrastructure'],
   }
   const head = <>

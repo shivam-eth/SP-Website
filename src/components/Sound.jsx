@@ -39,13 +39,14 @@ export default function Sound() {
   }
 
   return (
-    <button className="sound" type="button" aria-pressed={on} onClick={toggle}>
-      <svg viewBox="0 0 22 20" width="22" height="20" aria-hidden="true">
-        {[5, 12, 18, 10, 5].map((height, i) => (
-          <path key={i} d={`M${3 + i * 4} ${10 - height / 2}v${height}`} />
-        ))}
+    <button className="sound" type="button" aria-label="Sound" aria-pressed={on}
+      title={on ? 'Mute sound' : 'Enable sound'} onClick={toggle}>
+      <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none"
+        stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M3 9h4l5-4v14l-5-4H3Z" />
+        {on ? <path d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" />
+          : <path d="m16.5 9.5 5 5m0-5-5 5" />}
       </svg>
-      Sound {on ? 'on' : 'off'}
     </button>
   )
 }

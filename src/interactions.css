@@ -6,15 +6,17 @@ header.compact { box-shadow: 0 1px var(--rule) }
 .bar .name { margin-right: auto; line-height: 1.15; font-weight: 620; font-size: 1.16rem; letter-spacing: -.032em; color: var(--ink); text-decoration: none; transform-origin: left; transition: transform .32s var(--ease), translate .3s var(--ease) }
 .name h1 { font: inherit; letter-spacing: inherit }
 .compact .name.large { transform: scale(.62) }
-.sound { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100px; font-size: .9rem; color: var(--secondary); min-height: 44px }
-.sound svg { fill: none; stroke: currentColor; stroke-width: 1.5px; stroke-linecap: round }
-.sound path { transform-origin: center; transition: transform .24s var(--ease) }
-.sound[aria-pressed="true"] { color: var(--blue) }
-.sound[aria-pressed="true"] path:nth-child(even) { transform: scaleY(1.45) }
-.sound[aria-pressed="true"] path:nth-child(odd) { transform: scaleY(.55) }
-.sound:hover path { animation: pluck .36s var(--ease) }
-.sound path:nth-child(even) { animation-delay: .05s }
-@keyframes pluck { 40% { transform: scaleY(.28) } }
+.utilities { display: flex; align-items: center; gap: 4px }
+.utilities button {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px;
+  transition: color .2s, background-color .2s;
+}
+.utilities svg { transition: transform .2s var(--ease) }
+.utilities .sound { color: var(--secondary) }
+.utilities .sound[aria-pressed="true"],.utilities button:is(:hover,:focus-visible) { color: var(--blue); background-color: #edf6ff }
+.utilities button:active svg { transform: scale(.9) }
+.terminal-trigger:is(:hover,:focus-visible) path:last-child { animation: cursor-flash .8s steps(2) 2 }
+@keyframes cursor-flash { 50% { opacity: 0 } }
 .title { font-size: 1.07rem; line-height: 1.4; font-weight: 510; color: var(--blue); letter-spacing: -.005em }
 /* A strip of stationery. The link's hit box stays put while its label moves. */
 :root { --mono: ui-monospace, Menlo, Consolas, monospace }
@@ -28,8 +30,7 @@ header.compact { box-shadow: 0 1px var(--rule) }
 }
 .bar nav > :nth-child(2) { --paper: #e9d6e6; --lit: #ebbcde; --edge: #c78fb7; --turn: 2deg }
 .bar nav > :nth-child(3) { --paper: #eaf6c5; --lit: #d3fa87; --edge: #99b754 }
-.bar nav > :nth-child(4) { --paper: #f8e9af; --lit: #ffe170; --edge: #c5a83a; --turn: 1.4deg }
-.bar nav > :nth-child(5) { --paper: #fad4b8; --lit: #ffb78a; --edge: #d58658; --turn: -1deg }
+.bar nav > :last-child { --paper: #fad4b8; --lit: #ffb78a; --edge: #d58658; --turn: -1deg }
 .bar nav span {
   display: block; background-color: var(--paper); padding: .24em .41em .2em;
   box-shadow: inset 0 0 5px 1px #ffffffa8;
@@ -51,15 +52,13 @@ header.compact { box-shadow: 0 1px var(--rule) }
 header { top: -34px }
 header:not(.compact) .bar .name:not(.large) { padding-block: 10px }
 header.compact .bar > .name { translate: 0 21px }
-header.compact .bar > :is(nav,.sound) { translate: 0 9px }
+header.compact .bar > :is(nav,.utilities) { translate: 0 9px }
 .compact .name.large { transform-origin: top left }
 .compact .title { opacity: 0 }
-.bar .sound { margin-left: 0; justify-content: end }
 @media (max-width: 920px) {
   .bar .name.large { font-size: 1.55rem }
   .bar .name.large .title { font-size: 1rem }
   .bar nav > * { font-size: .88rem }
-  .bar .sound { width: auto }
 }
 @media (max-width: 760px) {
   .bar {
@@ -70,7 +69,7 @@ header.compact .bar > :is(nav,.sound) { translate: 0 9px }
   .bar nav > * { min-width: 0 }
   .bar .title { padding-top: 2px; font-size: .95rem }
   header { top: -8px }
-  header.compact .bar > :is(.name, nav, .sound) { translate: none }
+  header.compact .bar > :is(.name, nav, .utilities) { translate: none }
   .compact .name.large { transform: none }
   .compact .title { opacity: 1 }
   .bar nav { grid-column: 1/-1; grid-row: 2; width: min(100%, 446px); gap: 0; justify-content: space-between }

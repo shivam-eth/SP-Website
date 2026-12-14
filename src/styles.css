@@ -116,6 +116,7 @@ footer { margin-top: 88px; padding: 42px 0 62px; border-top: 1px solid var(--rul
 footer p { margin: 10px 0 20px }
 .contact-row,.case-end,.resume-intro,.pair { display: flex; justify-content: space-between; align-items: baseline; gap: 10px 22px; flex-wrap: wrap }
 .copy { min-width: 88px; color: var(--secondary); font-size: .94rem }
+.telegram { display: inline-flex; align-items: center; gap: 6px }
 .social a[aria-label] { min-width: 24px; justify-content: center; margin-inline: -5px }
 
 /* Project pages share the same images as the index for the route transition. */
@@ -248,8 +249,6 @@ dl div + div { margin-top: 22px }
 @media (max-width: 760px) {
   .intro .intro-social { display: none }
   .intro .small-resume { display: flex }
-  .sound { font-size: .85rem; width: auto; margin-left: 10px; gap: 5px }
-  .sound svg { width: 17px }
   .name.large,.name { font-size: 1.25rem }
 
   .life-intro { margin-bottom: 25px }
@@ -303,8 +302,6 @@ dl div + div { margin-top: 22px }
 @media (max-width: 380px) {
   .wrap { width: calc(100% - 32px) }
   .bar .name { font-size: 1.12rem }
-  .sound svg { display: none }
-  .sound { font-size: .8rem }
   .work-card h3 { font-size: 1.02rem }
   .source { font-size: .815rem }
   .contact-row .links { column-gap: 16px; font-size: .94rem }
@@ -318,7 +315,7 @@ dl div + div { margin-top: 22px }
 @media print {
   header { position: static }
   .bar .name.large { transform: none }
-  .sound,.resume-intro a,.copy,.social,.preview,.job summary { display: none }
+  .utilities,.resume-intro a,.copy,.social,.preview,.job summary { display: none }
   .wrap { width: 100% }
   .project-row,.split { display: block }
   .job,.project-row,dl div { break-inside: avoid }

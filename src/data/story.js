@@ -5,6 +5,7 @@ export const contact = {
   linkedin: 'https://linkedin.com/in/shivam-sot',
   github: 'https://github.com/DefiTanjiro',
   x: 'https://x.com/ShivamPandiya3',
+  telegram: 'https://t.me/DefiTanjiro',
 }
 
 export const work = [

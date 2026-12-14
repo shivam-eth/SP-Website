@@ -1,7 +1,7 @@
 // Run after vite build. Verify the HTML a visitor gets with scripting disabled.
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { routes, site, work } from '../src/data/story.js'
+import { contact, routes, site, work } from '../src/data/story.js'
 
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
 const pages = new Map(routes.map(route => {
@@ -14,6 +14,9 @@ for (const [path, html] of pages) {
   assert.ok(html.includes('rel="canonical" href="' + site + path + '"'), path)
   assert.equal(html.match(/<h1\b/g)?.length, 1, path)
   assert.match(html, /<main[^>]*>.+<\/main>/s)
+  assert.match(html, /<button[^>]+aria-label="Sound"[^>]+aria-pressed="false"/)
+  assert.match(html, /<button[^>]+aria-label="Open terminal"[^>]+aria-haspopup="dialog"/)
+  assert.ok(html.includes('href="' + contact.telegram + '"'), path)
   assert.ok(!html.includes('<!--app-->'), path)
   for (const [tag] of html.matchAll(/<img [^>]+>/g)) {
     assert.match(tag, /alt="[^"]+"/)
