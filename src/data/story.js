@@ -1,7 +1,6 @@
 export const intro = 'I’m a product manager with six years of experience taking products from idea to launch and growth. My work includes generative AI apps for US healthcare clients, payments and trading platforms, and blockchain infrastructure for 82 enterprise customers. I keep the first release small. How people use it guides what I build next.'
 
-export const openings = 'I’m open to Product Manager roles.'
-export const availability = openings + ' I can start with 30 days’ notice. Email is the quickest way to reach me.'
+export const availability = 'I’m open to Product Manager roles.'
 
 export const contact = {
   email: 'shivampan98@gmail.com',

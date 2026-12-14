@@ -4,7 +4,7 @@ Updated 14 December 2026. The approved design and reference study live in [the p
 
 ## State
 
-- I built this on local branch `redesign/v3` from `redesign/2026` at `4144298f`. I left the remote, deployment, earlier PR and `main` alone.
+- I built this on local branch `redesign/v3` from `redesign/2026` at `4144298f`. Vercel deployed `c1a6b2b5` from `main` on 14 December. The availability edit follows that deployment.
 - Use Node 22.16 and pnpm 10.4.1. I removed a stale npm lockfile for a different dependency tree. The current lockfile is `pnpm-lock.yaml`.
 - Vite 6 builds seven static pages using React 19 and React Router 7. JavaScript hydrates the HTML. Visitors can read the pages, follow links, use text disclosures and download the résumé before hydration.
 - I used the white theme throughout. The ink, secondary text and links have contrast ratios of 17.17 to 1, 7.71 to 1 and 8.73 to 1 on white. Fontsource supplies one locally bundled Instrument Sans variable font.
@@ -78,7 +78,8 @@ Replace the source PDF in place. The browser saves it as `Shivam_Pandiya_Product
 - The owner confirmed US healthcare clients and HIPAA safeguards for Vuelo. Avoid claims of certification. Amazon Bedrock is a platform. Describe the evaluation as five options, or use the names.
 - The owner confirmed Homeland Group’s property app and a Canadian builder’s resident app, the exchange benchmarks and cost comparison, tokenisation for institutions in India, Qubetics wallet restrictions, Tomi API documentation and the Vine Naming Service.
 - The Blockmaze consultation lasted two weeks. The engagement grew from $120K to $500K as the client added apps and a mainnet launch. The owner approved this explanation on 14 December. Leave out the unconfirmed analytics purchase.
-- Only use approved facts. Ask about contradictions. Keep the availability line free of locations. Keep the opening readable without brand knowledge. Use short, first-person, active sentences. Give evidence within two sentences of each claim. Avoid em dashes, semicolons, artificial contrasts and comparisons to others.
+- The intro, footer and terminal share “I’m open to Product Manager roles.” Omit the notice period, preferred contact method and locations from that line.
+- Only use approved facts. Ask about contradictions. Keep the opening readable without brand knowledge. Use short, first-person, active sentences. Give evidence within two sentences of each claim. Avoid em dashes, semicolons, artificial contrasts and comparisons to others.
 - Banned terms include delve, embark, realm, game-changer, unlock, revolutionize, disruptive, utilize, dive deep, tapestry, illuminate, unveil, pivotal, intricate, harness, exciting, groundbreaking, cutting-edge, remarkable, landscape, testament, moreover, furthermore, seamless, leverage as a verb, passionate about, journey as a metaphor, robust and holistic.
 - Keep the opening left aligned. Avoid badges, decorative graphics, recurring three-card layouts, all-caps section labels and blanket scroll reveals. Do not add unverified client logos, metrics or testimonials.
 - Keep commits local. Only push, open a PR or merge if the owner asks in that message.

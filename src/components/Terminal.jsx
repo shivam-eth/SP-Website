@@ -73,7 +73,7 @@ function Result({ command, run }) {
     </>
   }
   if (name === 'sudo' && arg === 'hire-me') {
-    return <><p>No password needed. I can start with 30 days’ notice.</p><a href={'mailto:' + contact.email}>{contact.email}</a></>
+    return <><p>No password needed.</p><a href={'mailto:' + contact.email}>{contact.email}</a></>
   }
   if (arg) return <p>Try {action('help')} for the command list.</p>
   switch (name) {
